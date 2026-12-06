@@ -1,0 +1,45 @@
+# apps/org-app's detekt configuration, on top of detekt's defaults, with what an SDK without a
+# design-token module needs. Formatting is ktlint's (Spotless), so detekt keeps to smells and
+# complexity.
+naming:
+  FunctionNaming:
+    # A composable is named like the thing it draws.
+    ignoreAnnotated: ['Composable']
+  MatchingDeclarationName:
+    # A file is named for what it groups (Parts, Components), not for the one class beside its composables.
+    active: false
+  ConstructorParameterNaming:
+    # A wire form's fields are the wire's names.
+    ignoreAnnotated: ['Serializable']
+  TopLevelPropertyNaming:
+    # Compose's convention for composition locals and tokens.
+    constantPattern: '[A-Z][A-Za-z0-9_]*'
+style:
+  ReturnCount:
+    excludeGuardClauses: true
+  MaxLineLength:
+    # The same as .editorconfig, which ktlint enforces.
+    maxLineLength: 180
+  MagicNumber:
+    # A composable's sizes are its layout; a test and the sample's canned replies show sample values.
+    excludes: ['**/commonTest/**', '**/jvmTest/**', '**/iosTest/**', '**/sample/**', '**/example/**']
+    ignoreAnnotated: ['Composable', 'Preview']
+    ignorePropertyDeclaration: true
+    ignoreCompanionObjectPropertyDeclaration: true
+  UnusedPrivateFunction:
+    ignoreAnnotated: ['Preview']
+complexity:
+  CyclomaticComplexMethod:
+    # A part's or a component's `when` over the contract's types is one branch per type, not complexity.
+    ignoreSimpleWhenEntries: true
+    ignoreAnnotated: ['Composable']
+  LongMethod:
+    # A screen's composable reads top to bottom as its layout; splitting it by length hides that.
+    # The example host's one screen is set in its activity.
+    ignoreAnnotated: ['Composable']
+    excludes: ['**/example/**']
+  LongParameterList:
+    ignoreAnnotated: ['Composable']
+    ignoreDefaultParameters: true
+  TooManyFunctions:
+    ignoreAnnotatedFunctions: ['Composable', 'Preview']

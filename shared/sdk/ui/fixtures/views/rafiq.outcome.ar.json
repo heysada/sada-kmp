@@ -1,0 +1,20 @@
+{
+  "data": {
+    "outcome": "confirmed"
+  },
+  "lang": "ar",
+  "slot": "rafiq.outcome",
+  "view": {
+    "children": [
+      {
+        "id": "confirmed",
+        "props": {
+          "label": "تم التأكيد"
+        },
+        "type": "chip"
+      }
+    ],
+    "id": "outcome",
+    "type": "row"
+  }
+}

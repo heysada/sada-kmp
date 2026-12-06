@@ -1,0 +1,11 @@
+{
+  "tokens": { "color.surface": "#101010", "radius.base": 12 },
+  "style": { "background": "{color.surface}", "radius": "{radius.base}", "padding": [10, 16, 10, 16], "font_weight": 600, "width": 250 },
+  "wants": {
+    "--r-composer-background": "#101010",
+    "--r-composer-radius": "12px",
+    "--r-composer-padding": "10px 16px 10px 16px",
+    "--r-composer-font_weight": "600",
+    "--r-composer-width": "250px"
+  }
+}

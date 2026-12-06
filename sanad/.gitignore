@@ -1,0 +1,8 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+gradle-daemon-jvm.properties
+*.iml
+.idea/
+xcuserdata/

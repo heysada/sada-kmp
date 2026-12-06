@@ -1,0 +1,4 @@
+# The included build's own outputs.
+/build/
+/.gradle/
+/.kotlin/

@@ -1,0 +1,95 @@
+{
+  "data": {
+    "steps": [
+      {
+        "status": "done",
+        "title": "Find the post"
+      },
+      {
+        "status": "running",
+        "title": "Change its time"
+      },
+      {
+        "status": "pending",
+        "title": "Confirm"
+      }
+    ]
+  },
+  "lang": "en",
+  "slot": "rafiq.plan",
+  "view": {
+    "children": [
+      {
+        "children": [
+          {
+            "id": "done.0",
+            "props": {
+              "glyph": "circle",
+              "status": "done",
+              "title": "Find the post"
+            },
+            "style": {
+              "font_size": "{font.size.activity}",
+              "text_decoration": "line_through"
+            },
+            "type": "step"
+          }
+        ],
+        "id": "line.0",
+        "style": {
+          "gap": 0
+        },
+        "type": "column"
+      },
+      {
+        "children": [
+          {
+            "id": "open.1",
+            "props": {
+              "glyph": "circle",
+              "status": "running",
+              "title": "Change its time"
+            },
+            "style": {
+              "font_size": "{font.size.activity}",
+              "foreground": "{color.muted}"
+            },
+            "type": "step"
+          }
+        ],
+        "id": "line.1",
+        "style": {
+          "gap": 0
+        },
+        "type": "column"
+      },
+      {
+        "children": [
+          {
+            "id": "open.2",
+            "props": {
+              "glyph": "circle",
+              "status": "pending",
+              "title": "Confirm"
+            },
+            "style": {
+              "font_size": "{font.size.activity}",
+              "foreground": "{color.muted}"
+            },
+            "type": "step"
+          }
+        ],
+        "id": "line.2",
+        "style": {
+          "gap": 0
+        },
+        "type": "column"
+      }
+    ],
+    "id": "plan",
+    "style": {
+      "gap": "{component.plan.gap}"
+    },
+    "type": "column"
+  }
+}

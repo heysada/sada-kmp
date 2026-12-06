@@ -1,0 +1,277 @@
+[
+  {
+    "name": "a table with alignment, Arabic words and marks in its cells",
+    "source": "قبل\n\n| القناة | الوقت | الأيام |\n|:---|:--:|---:|\n| **إنستغرام** | 9 صباحًا | 3 |\n| X | `8–11` |\n\nبعد",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "قبل"
+      },
+      {
+        "type": "table",
+        "align": [
+          "start",
+          "center",
+          "end"
+        ],
+        "head": [
+          "القناة",
+          "الوقت",
+          "الأيام"
+        ],
+        "rows": [
+          [
+            "**إنستغرام**",
+            "9 صباحًا",
+            "3"
+          ],
+          [
+            "X",
+            "`8–11`",
+            ""
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "بعد"
+      }
+    ]
+  },
+  {
+    "name": "a table without its outer pipes, right after a paragraph",
+    "source": "Best times:\na | b\n--- | ---\n1 | 2\n3 | 4",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Best times:"
+      },
+      {
+        "type": "table",
+        "align": [
+          "",
+          ""
+        ],
+        "head": [
+          "a",
+          "b"
+        ],
+        "rows": [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "3",
+            "4"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "an escaped pipe stays in its cell, and extra cells go",
+    "source": "| a | b |\n|---|---|\n| x \\| y | z | gone |",
+    "blocks": [
+      {
+        "type": "table",
+        "align": [
+          "",
+          ""
+        ],
+        "head": [
+          "a",
+          "b"
+        ],
+        "rows": [
+          [
+            "x | y",
+            "z"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "half a table, on its way, stays words",
+    "source": "| a | b |\n| c | d",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "| a | b |\n| c | d"
+      }
+    ]
+  },
+  {
+    "name": "a table's head alone, its separator part typed, stays words",
+    "source": "| a | b |\n|--",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "| a | b |\n|--"
+      }
+    ]
+  },
+  {
+    "name": "a separator with fewer cells than the head makes no table",
+    "source": "| a | b |\n|---|",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "| a | b |\n|---|"
+      }
+    ]
+  },
+  {
+    "name": "a table ends at a line without a pipe",
+    "source": "| a |\n|---|\n| 1 |\nafter",
+    "blocks": [
+      {
+        "type": "table",
+        "align": [
+          ""
+        ],
+        "head": [
+          "a"
+        ],
+        "rows": [
+          [
+            "1"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "after"
+      }
+    ]
+  },
+  {
+    "name": "a head and separator with no rows yet is a table",
+    "source": "| a | b |\n|---|---|",
+    "blocks": [
+      {
+        "type": "table",
+        "align": [
+          "",
+          ""
+        ],
+        "head": [
+          "a",
+          "b"
+        ],
+        "rows": []
+      }
+    ]
+  },
+  {
+    "name": "a code block names its language",
+    "source": "```python\nprint('hi')\n```",
+    "blocks": [
+      {
+        "type": "code",
+        "lang": "python",
+        "text": "print('hi')"
+      }
+    ]
+  },
+  {
+    "name": "a code block without a language",
+    "source": "```\nplain\n```",
+    "blocks": [
+      {
+        "type": "code",
+        "lang": "",
+        "text": "plain"
+      }
+    ]
+  },
+  {
+    "name": "a code block on its way is a code block",
+    "source": "```markdown\n# title",
+    "blocks": [
+      {
+        "type": "code",
+        "lang": "markdown",
+        "text": "# title"
+      }
+    ]
+  },
+  {
+    "name": "a longer fence holds a shorter one, as a markdown answer does",
+    "source": "````markdown\n```js\nx\n```\n````\nafter",
+    "blocks": [
+      {
+        "type": "code",
+        "lang": "markdown",
+        "text": "```js\nx\n```"
+      },
+      {
+        "type": "paragraph",
+        "text": "after"
+      }
+    ]
+  },
+  {
+    "name": "a line opening a fence with a language doesn't close one",
+    "source": "```\n```js\nx\n```",
+    "blocks": [
+      {
+        "type": "code",
+        "lang": "",
+        "text": "```js\nx"
+      }
+    ]
+  },
+  {
+    "name": "a table inside a code block stays code",
+    "source": "```\n| a |\n|---|\n```",
+    "blocks": [
+      {
+        "type": "code",
+        "lang": "",
+        "text": "| a |\n|---|"
+      }
+    ]
+  },
+  {
+    "name": "HTML stays text",
+    "source": "<script>alert(1)</script>",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "<script>alert(1)</script>"
+      }
+    ]
+  },
+  {
+    "name": "the other blocks are unchanged",
+    "source": "# Title\n\n- one\n- two\n\n1. first\n\n> said",
+    "blocks": [
+      {
+        "type": "heading",
+        "level": 1,
+        "text": "Title"
+      },
+      {
+        "type": "items",
+        "ordered": false,
+        "items": [
+          "one",
+          "two"
+        ]
+      },
+      {
+        "type": "items",
+        "ordered": true,
+        "items": [
+          "first"
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "said"
+      }
+    ]
+  }
+]

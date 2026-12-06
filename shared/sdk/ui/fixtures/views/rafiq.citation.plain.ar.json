@@ -1,0 +1,62 @@
+{
+  "data": {
+    "source": "Notes",
+    "title": "Opening hours"
+  },
+  "lang": "ar",
+  "slot": "rafiq.citation",
+  "view": {
+    "children": [
+      {
+        "id": "source",
+        "props": {
+          "text": "Notes",
+          "variant": "caption"
+        },
+        "style": {
+          "font_size": "{font.size.activity}",
+          "letter_spacing": "{component.citation.source_letter_spacing}",
+          "text_align": "start",
+          "text_transform": "uppercase"
+        },
+        "type": "text"
+      },
+      {
+        "id": "title_plain",
+        "props": {
+          "text": "Opening hours",
+          "variant": "body"
+        },
+        "style": {
+          "font_size": "{font.size.small}"
+        },
+        "type": "text"
+      }
+    ],
+    "id": "citation",
+    "style": {
+      "background": "{component.citation.background}",
+      "border_color": "{component.citation.accent}",
+      "border_width": [
+        0,
+        0,
+        0,
+        "{component.citation.accent_width}"
+      ],
+      "gap": 2,
+      "padding": [
+        8,
+        12,
+        8,
+        12
+      ],
+      "radius": [
+        0,
+        "{component.citation.radius}",
+        "{component.citation.radius}",
+        0
+      ]
+    },
+    "type": "card"
+  }
+}

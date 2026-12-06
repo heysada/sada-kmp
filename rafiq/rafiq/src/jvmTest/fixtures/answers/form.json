@@ -1,0 +1,11 @@
+{
+  "message_id": "1b4e28ba-2fa1-11d2-883f-0016d3cca427",
+  "part_id": "p6",
+  "value": {
+    "to": "Layla",
+    "amount": 250.5,
+    "count": 1,
+    "urgent": false,
+    "currency": "SAR"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "data": {
+    "body": "Order before Thursday.",
+    "dir": "ltr",
+    "ends_at": "2020-01-01T00:00:00Z",
+    "message_id": "m-1",
+    "stock_ratio": 0.4,
+    "stock_text": "40 / 100",
+    "test": false,
+    "title": "New this week"
+  },
+  "lang": "en",
+  "slot": "nida.countdown",
+  "view": {
+    "children": [
+      {
+        "children": [
+          {
+            "id": "title",
+            "props": {
+              "text": "New this week",
+              "variant": "title"
+            },
+            "style": {
+              "font_weight": "{font.weight.bold}",
+              "width": "fill"
+            },
+            "type": "text"
+          }
+        ],
+        "id": "head",
+        "props": {
+          "wrap": false
+        },
+        "style": {
+          "align": "center",
+          "gap": 8
+        },
+        "type": "row"
+      },
+      {
+        "id": "timer",
+        "props": {
+          "expired_text": "Ended",
+          "format": "dhms",
+          "target": "2020-01-01T00:00:00Z"
+        },
+        "style": {
+          "font_size": 34,
+          "font_weight": "{font.weight.bold}",
+          "foreground": "{component.message.accent}",
+          "letter_spacing": 1
+        },
+        "type": "countdown"
+      },
+      {
+        "id": "body",
+        "props": {
+          "text": "Order before Thursday.",
+          "variant": "body"
+        },
+        "style": {
+          "foreground": "{color.muted}"
+        },
+        "type": "text"
+      },
+      {
+        "id": "stock",
+        "props": {
+          "label": "40 / 100",
+          "value": 0.4
+        },
+        "type": "progress"
+      },
+      {
+        "children": [
+          {
+            "action": {
+              "kind": "answer",
+              "value": "claim"
+            },
+            "id": "claim",
+            "props": {
+              "label": "Claim",
+              "variant": "primary"
+            },
+            "style": {
+              "background": "{component.button.primary.background}",
+              "border_color": "{component.button.primary.border}",
+              "foreground": "{component.button.primary.foreground}"
+            },
+            "type": "button"
+          }
+        ],
+        "id": "actions",
+        "props": {
+          "wrap": true
+        },
+        "style": {
+          "gap": 8,
+          "justify": "end"
+        },
+        "type": "row"
+      }
+    ],
+    "id": "countdown",
+    "style": {
+      "background": "{component.message.soft}",
+      "gap": 8,
+      "padding": 20,
+      "radius": "{component.message.radius}"
+    },
+    "type": "column"
+  }
+}

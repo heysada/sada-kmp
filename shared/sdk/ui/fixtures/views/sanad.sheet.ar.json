@@ -1,0 +1,199 @@
+{
+  "data": {
+    "context_line": "2.4.1 · Android 15",
+    "email": "",
+    "logo_url": "https://example.com/logo.png",
+    "offline": false,
+    "team": "Support"
+  },
+  "lang": "ar",
+  "slot": "sanad.sheet",
+  "view": {
+    "children": [
+      {
+        "children": [
+          {
+            "id": "logo",
+            "props": {
+              "expandable": false,
+              "fit": "fit",
+              "height": 24,
+              "url": "https://example.com/logo.png"
+            },
+            "type": "image"
+          },
+          {
+            "children": [
+              {
+                "id": "title_lead",
+                "props": {
+                  "text": "تواصل مع",
+                  "variant": "subtitle"
+                },
+                "type": "text"
+              },
+              {
+                "id": "title_team",
+                "props": {
+                  "text": "Support",
+                  "variant": "subtitle"
+                },
+                "type": "text"
+              }
+            ],
+            "id": "title",
+            "props": {
+              "wrap": true
+            },
+            "style": {
+              "gap": 4,
+              "width": "fill"
+            },
+            "type": "row"
+          },
+          {
+            "action": {
+              "kind": "dismiss"
+            },
+            "id": "close",
+            "props": {
+              "icon": "close",
+              "label": "إغلاق",
+              "variant": "ghost"
+            },
+            "type": "button"
+          }
+        ],
+        "id": "header",
+        "props": {
+          "wrap": false
+        },
+        "style": {
+          "align": "center",
+          "gap": 8,
+          "padding": 16
+        },
+        "type": "row"
+      },
+      {
+        "id": "header_line",
+        "type": "divider"
+      },
+      {
+        "children": [
+          {
+            "field": {
+              "kind": "multiline",
+              "name": "message",
+              "required": true,
+              "rules": [
+                {
+                  "kind": "max_length",
+                  "value": 5000
+                }
+              ]
+            },
+            "id": "message",
+            "props": {
+              "kind": "multiline",
+              "label": "كيف يمكننا مساعدتك؟",
+              "placeholder": "أخبرنا بما حدث",
+              "required_mark": false
+            },
+            "type": "text_field"
+          },
+          {
+            "field": {
+              "default": "",
+              "kind": "email",
+              "name": "email",
+              "required": false,
+              "rules": [
+                {
+                  "kind": "max_length",
+                  "value": 254
+                }
+              ]
+            },
+            "id": "email",
+            "props": {
+              "kind": "email",
+              "label": "البريد الإلكتروني (اختياري، لنرد عليك)",
+              "required_mark": false
+            },
+            "type": "text_field"
+          },
+          {
+            "id": "context",
+            "props": {
+              "text": "2.4.1 · Android 15",
+              "variant": "caption"
+            },
+            "type": "text"
+          }
+        ],
+        "id": "body",
+        "style": {
+          "gap": 14,
+          "padding": 16
+        },
+        "type": "column"
+      },
+      {
+        "id": "footer_line",
+        "type": "divider"
+      },
+      {
+        "children": [
+          {
+            "action": {
+              "kind": "submit"
+            },
+            "id": "send",
+            "props": {
+              "label": "إرسال",
+              "variant": "primary"
+            },
+            "states": {
+              "hover": {
+                "background": "{component.button.primary.hover_background}"
+              }
+            },
+            "style": {
+              "background": "{component.button.primary.background}",
+              "border_color": "{component.button.primary.border}",
+              "foreground": "{component.button.primary.foreground}",
+              "width": "fill"
+            },
+            "type": "button"
+          },
+          {
+            "action": {
+              "kind": "dismiss"
+            },
+            "id": "cancel",
+            "props": {
+              "label": "إلغاء",
+              "variant": "secondary"
+            },
+            "type": "button"
+          }
+        ],
+        "id": "footer",
+        "props": {
+          "wrap": false
+        },
+        "style": {
+          "gap": 8,
+          "padding": 16
+        },
+        "type": "row"
+      }
+    ],
+    "id": "sheet",
+    "style": {
+      "gap": 0
+    },
+    "type": "column"
+  }
+}

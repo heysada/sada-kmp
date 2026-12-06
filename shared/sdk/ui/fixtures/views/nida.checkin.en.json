@@ -1,0 +1,281 @@
+{
+  "data": {
+    "body": "Order before Thursday.",
+    "days": [
+      {
+        "done": true,
+        "n": "1",
+        "reward": "5 coins"
+      },
+      {
+        "n": "2",
+        "reward": "5 coins"
+      },
+      {
+        "n": "3",
+        "reward": "10 coins"
+      }
+    ],
+    "dir": "ltr",
+    "message_id": "m-1",
+    "test": false,
+    "title": "New this week"
+  },
+  "lang": "en",
+  "slot": "nida.checkin",
+  "view": {
+    "children": [
+      {
+        "id": "title",
+        "props": {
+          "text": "New this week",
+          "variant": "title"
+        },
+        "style": {
+          "font_size": 20,
+          "font_weight": "{font.weight.bold}",
+          "line_height": "{font.line_height.heading}"
+        },
+        "type": "text"
+      },
+      {
+        "id": "body",
+        "props": {
+          "text": "Order before Thursday.",
+          "variant": "body"
+        },
+        "style": {
+          "foreground": "{color.muted}"
+        },
+        "type": "text"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "id": "day_done.0",
+                    "props": {
+                      "name": "check",
+                      "size": 18
+                    },
+                    "style": {
+                      "foreground": "{component.message.on_accent}"
+                    },
+                    "type": "icon"
+                  },
+                  {
+                    "id": "day_n_taken.0",
+                    "props": {
+                      "text": "1",
+                      "variant": "caption"
+                    },
+                    "style": {
+                      "font_weight": "{font.weight.bold}",
+                      "foreground": "{component.message.on_accent}"
+                    },
+                    "type": "text"
+                  }
+                ],
+                "id": "day_taken.0",
+                "style": {
+                  "align": "center",
+                  "background": "{component.message.accent}",
+                  "gap": 2,
+                  "justify": "center",
+                  "min_height": 72,
+                  "padding": [
+                    8,
+                    2,
+                    8,
+                    2
+                  ],
+                  "radius": "{radius.base}",
+                  "width": 44
+                },
+                "type": "column"
+              }
+            ],
+            "id": "day.0",
+            "style": {
+              "gap": 0,
+              "width": "wrap"
+            },
+            "type": "column"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "id": "day_n.1",
+                    "props": {
+                      "text": "2",
+                      "variant": "caption"
+                    },
+                    "style": {
+                      "font_weight": "{font.weight.bold}"
+                    },
+                    "type": "text"
+                  },
+                  {
+                    "id": "day_reward.1",
+                    "props": {
+                      "text": "5 coins",
+                      "variant": "caption"
+                    },
+                    "style": {
+                      "max_lines": 2,
+                      "text_align": "center"
+                    },
+                    "type": "text"
+                  }
+                ],
+                "id": "day_open.1",
+                "style": {
+                  "align": "center",
+                  "background": "{color.surface_alt}",
+                  "gap": 2,
+                  "justify": "center",
+                  "min_height": 72,
+                  "padding": [
+                    8,
+                    2,
+                    8,
+                    2
+                  ],
+                  "radius": "{radius.base}",
+                  "width": 44
+                },
+                "type": "column"
+              }
+            ],
+            "id": "day.1",
+            "style": {
+              "gap": 0,
+              "width": "wrap"
+            },
+            "type": "column"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "id": "day_n.2",
+                    "props": {
+                      "text": "3",
+                      "variant": "caption"
+                    },
+                    "style": {
+                      "font_weight": "{font.weight.bold}"
+                    },
+                    "type": "text"
+                  },
+                  {
+                    "id": "day_reward.2",
+                    "props": {
+                      "text": "10 coins",
+                      "variant": "caption"
+                    },
+                    "style": {
+                      "max_lines": 2,
+                      "text_align": "center"
+                    },
+                    "type": "text"
+                  }
+                ],
+                "id": "day_open.2",
+                "style": {
+                  "align": "center",
+                  "background": "{color.surface_alt}",
+                  "gap": 2,
+                  "justify": "center",
+                  "min_height": 72,
+                  "padding": [
+                    8,
+                    2,
+                    8,
+                    2
+                  ],
+                  "radius": "{radius.base}",
+                  "width": 44
+                },
+                "type": "column"
+              }
+            ],
+            "id": "day.2",
+            "style": {
+              "gap": 0,
+              "width": "wrap"
+            },
+            "type": "column"
+          }
+        ],
+        "id": "days",
+        "props": {
+          "wrap": true
+        },
+        "style": {
+          "gap": 6,
+          "justify": "center"
+        },
+        "type": "row"
+      },
+      {
+        "children": [
+          {
+            "action": {
+              "kind": "dismiss"
+            },
+            "id": "dismiss",
+            "props": {
+              "label": "Close",
+              "variant": "ghost"
+            },
+            "type": "button"
+          },
+          {
+            "action": {
+              "kind": "answer",
+              "value": "checkin"
+            },
+            "id": "checkin",
+            "props": {
+              "label": "Check in",
+              "variant": "primary"
+            },
+            "style": {
+              "background": "{component.button.primary.background}",
+              "border_color": "{component.button.primary.border}",
+              "foreground": "{component.button.primary.foreground}"
+            },
+            "type": "button"
+          }
+        ],
+        "id": "actions",
+        "props": {
+          "wrap": true
+        },
+        "style": {
+          "gap": 8,
+          "justify": "end"
+        },
+        "type": "row"
+      }
+    ],
+    "id": "daily",
+    "style": {
+      "gap": 10,
+      "padding": [
+        20,
+        20,
+        18,
+        20
+      ]
+    },
+    "type": "column"
+  }
+}

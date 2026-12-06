@@ -1,0 +1,57 @@
+{
+  "data": {},
+  "lang": "ar",
+  "slot": "flow.confirm",
+  "view": {
+    "children": [
+      {
+        "action": {
+          "kind": "answer",
+          "value": "yes"
+        },
+        "id": "yes",
+        "props": {
+          "label": "نعم",
+          "variant": "primary"
+        },
+        "states": {
+          "hover": {
+            "background": "{component.button.primary.hover_background}"
+          }
+        },
+        "style": {
+          "background": "{component.button.primary.background}",
+          "border_color": "{component.button.primary.border}",
+          "foreground": "{component.button.primary.foreground}"
+        },
+        "type": "button"
+      },
+      {
+        "action": {
+          "kind": "answer",
+          "value": "no"
+        },
+        "id": "no",
+        "props": {
+          "label": "لا",
+          "variant": "secondary"
+        },
+        "type": "button"
+      }
+    ],
+    "id": "confirm",
+    "props": {
+      "wrap": true
+    },
+    "style": {
+      "gap": 8,
+      "padding": [
+        8,
+        0,
+        8,
+        0
+      ]
+    },
+    "type": "row"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "data": {
+    "body": "Order before Thursday and it arrives by the weekend.",
+    "cta_label": "See more",
+    "cta_url": "https://example.com/offer",
+    "dir": "ltr",
+    "image_url": "https://example.com/offer.png",
+    "test": true,
+    "title": "New this week"
+  },
+  "lang": "en",
+  "slot": "nida.banner",
+  "view": {
+    "children": [
+      {
+        "children": [
+          {
+            "id": "image",
+            "props": {
+              "expandable": false,
+              "fit": "crop",
+              "height": 52,
+              "url": "https://example.com/offer.png",
+              "width": 52
+            },
+            "style": {
+              "radius": "{radius.base}"
+            },
+            "type": "image"
+          },
+          {
+            "children": [
+              {
+                "id": "test",
+                "props": {
+                  "label": "Test",
+                  "tone": "primary"
+                },
+                "type": "badge"
+              },
+              {
+                "id": "title",
+                "props": {
+                  "text": "New this week",
+                  "variant": "subtitle"
+                },
+                "style": {
+                  "font_weight": "{font.weight.bold}"
+                },
+                "type": "text"
+              },
+              {
+                "id": "body",
+                "props": {
+                  "text": "Order before Thursday and it arrives by the weekend.",
+                  "variant": "body"
+                },
+                "style": {
+                  "foreground": "{color.muted}"
+                },
+                "type": "text"
+              },
+              {
+                "action": {
+                  "kind": "link",
+                  "url": "https://example.com/offer"
+                },
+                "id": "cta",
+                "props": {
+                  "label": "See more",
+                  "size": "small",
+                  "variant": "primary"
+                },
+                "style": {
+                  "background": "{component.button.primary.background}",
+                  "border_color": "{component.button.primary.border}",
+                  "foreground": "{component.button.primary.foreground}"
+                },
+                "type": "button"
+              }
+            ],
+            "id": "words",
+            "style": {
+              "align": "start",
+              "gap": 4,
+              "width": "fill"
+            },
+            "type": "column"
+          },
+          {
+            "action": {
+              "kind": "dismiss"
+            },
+            "id": "dismiss",
+            "props": {
+              "icon": "close",
+              "label": "Close",
+              "size": "small",
+              "variant": "ghost"
+            },
+            "type": "button"
+          }
+        ],
+        "id": "row",
+        "props": {
+          "wrap": false
+        },
+        "style": {
+          "align": "start",
+          "gap": 12
+        },
+        "type": "row"
+      }
+    ],
+    "id": "banner",
+    "style": {
+      "background": "{component.message.soft}",
+      "border_width": 0,
+      "padding": [
+        14,
+        6,
+        14,
+        14
+      ],
+      "radius": "{component.message.radius}"
+    },
+    "type": "card"
+  }
+}

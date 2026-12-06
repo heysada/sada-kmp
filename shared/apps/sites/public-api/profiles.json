@@ -1,0 +1,1786 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "Sada profiles API",
+        "version": "0.1.0"
+    },
+    "paths": {
+        "/sdk/v1/identify": {
+            "post": {
+                "tags": [
+                    "sdk"
+                ],
+                "summary": "Who the app's user is; email and phone are hashed on arrival",
+                "operationId": "sdk_identify_sdk_v1_identify_post",
+                "parameters": [
+                    {
+                        "name": "X-User-Hash",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 128
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-User-Hash"
+                        }
+                    },
+                    {
+                        "name": "X-App-Install",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 128
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Install"
+                        }
+                    },
+                    {
+                        "name": "X-App-Key",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 128
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Key"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/IdentifyIn"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SdkIdentifyOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/sdk/v1/events": {
+            "post": {
+                "tags": [
+                    "sdk"
+                ],
+                "summary": "What the identified user did",
+                "operationId": "sdk_events_sdk_v1_events_post",
+                "parameters": [
+                    {
+                        "name": "X-User-Hash",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 128
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-User-Hash"
+                        }
+                    },
+                    {
+                        "name": "X-App-Key",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 128
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Key"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SdkEventsIn"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EventsOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/sdk/v1/consent": {
+            "put": {
+                "tags": [
+                    "sdk"
+                ],
+                "summary": "What the user agreed to, per channel",
+                "operationId": "sdk_consent_sdk_v1_consent_put",
+                "parameters": [
+                    {
+                        "name": "X-User-Hash",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 128
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-User-Hash"
+                        }
+                    },
+                    {
+                        "name": "X-App-Key",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 128
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Key"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ConsentIn"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConsentOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/sdk/v1/install/events": {
+            "post": {
+                "tags": [
+                    "sdk"
+                ],
+                "summary": "What the app's user did before the app identified them",
+                "operationId": "sdk_install_events_sdk_v1_install_events_post",
+                "parameters": [
+                    {
+                        "name": "X-App-Install",
+                        "in": "header",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128,
+                            "title": "X-App-Install"
+                        }
+                    },
+                    {
+                        "name": "X-App-Key",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 128
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Key"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/InstallEventsIn"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EventsOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/sdk/v1/install/consent": {
+            "put": {
+                "tags": [
+                    "sdk"
+                ],
+                "summary": "What the app's user agreed to before the app identified them",
+                "operationId": "sdk_install_consent_sdk_v1_install_consent_put",
+                "parameters": [
+                    {
+                        "name": "X-App-Install",
+                        "in": "header",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128,
+                            "title": "X-App-Install"
+                        }
+                    },
+                    {
+                        "name": "X-App-Key",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 128
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Key"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/InstallConsentIn"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConsentOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/server/v1/identify": {
+            "post": {
+                "tags": [
+                    "server"
+                ],
+                "summary": "Create or update a profile by the match rule",
+                "operationId": "server_identify_server_v1_identify_post",
+                "parameters": [
+                    {
+                        "name": "authorization",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 160
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Authorization"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/IdentifyIn"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/IdentifyOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/server/v1/events": {
+            "post": {
+                "tags": [
+                    "server"
+                ],
+                "summary": "Events, each naming its person",
+                "operationId": "server_events_server_v1_events_post",
+                "parameters": [
+                    {
+                        "name": "authorization",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 160
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Authorization"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ServerEventsIn"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EventsOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/server/v1/orders": {
+            "post": {
+                "tags": [
+                    "server"
+                ],
+                "summary": "Orders; one sent again by its `order_id` is updated",
+                "operationId": "server_orders_server_v1_orders_post",
+                "parameters": [
+                    {
+                        "name": "authorization",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 160
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Authorization"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OrdersIn"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrdersOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/server/v1/consent": {
+            "put": {
+                "tags": [
+                    "server"
+                ],
+                "summary": "What a person agreed to, per channel",
+                "operationId": "server_consent_server_v1_consent_put",
+                "parameters": [
+                    {
+                        "name": "authorization",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 160
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Authorization"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ConsentIn"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConsentOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/server/v1/import": {
+            "post": {
+                "tags": [
+                    "server"
+                ],
+                "summary": "A batch of end users as `text/csv` or `application/json` (at most 10,000 rows)",
+                "operationId": "server_import_server_v1_import_post",
+                "parameters": [
+                    {
+                        "name": "authorization",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 160
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Authorization"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ImportOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "text/csv": {
+                            "schema": {
+                                "type": "string"
+                            }
+                        },
+                        "application/json": {
+                            "schema": {
+                                "type": "object"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/server/v1/profiles/{external_id}": {
+            "get": {
+                "tags": [
+                    "server"
+                ],
+                "summary": "A person, by the org's external id",
+                "operationId": "server_profile_server_v1_profiles__external_id__get",
+                "parameters": [
+                    {
+                        "name": "external_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "External Id"
+                        }
+                    },
+                    {
+                        "name": "authorization",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 160
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Authorization"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProfileDetail"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "server"
+                ],
+                "summary": "Delete a person and everything about them; every service forgets them too",
+                "operationId": "server_delete_server_v1_profiles__external_id__delete",
+                "parameters": [
+                    {
+                        "name": "external_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "External Id"
+                        }
+                    },
+                    {
+                        "name": "authorization",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 160
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Authorization"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Successful Response"
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Conflict": {
+                "properties": {
+                    "field": {
+                        "type": "string",
+                        "enum": [
+                            "external_id",
+                            "email",
+                            "phone"
+                        ],
+                        "title": "Field"
+                    },
+                    "profile_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Profile Id",
+                        "description": "The other profile that already has it"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "field",
+                    "profile_id"
+                ],
+                "title": "Conflict"
+            },
+            "ConsentIn": {
+                "properties": {
+                    "external_id": {
+                        "type": "string",
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "title": "External Id"
+                    },
+                    "channel": {
+                        "type": "string",
+                        "enum": [
+                            "push",
+                            "in_app",
+                            "email",
+                            "whatsapp",
+                            "sms",
+                            "telegram"
+                        ],
+                        "title": "Channel"
+                    },
+                    "granted": {
+                        "type": "boolean",
+                        "title": "Granted"
+                    },
+                    "occurred_at": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Occurred At",
+                        "description": "When the person chose; an older choice than the one kept is ignored"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "external_id",
+                    "channel",
+                    "granted"
+                ],
+                "title": "ConsentIn"
+            },
+            "ConsentOut": {
+                "properties": {
+                    "channel": {
+                        "type": "string",
+                        "enum": [
+                            "push",
+                            "in_app",
+                            "email",
+                            "whatsapp",
+                            "sms",
+                            "telegram"
+                        ],
+                        "title": "Channel"
+                    },
+                    "granted": {
+                        "type": "boolean",
+                        "title": "Granted"
+                    },
+                    "source": {
+                        "type": "string",
+                        "enum": [
+                            "sdk",
+                            "server",
+                            "import",
+                            "panel"
+                        ],
+                        "title": "Source"
+                    },
+                    "changed_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Changed At"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "channel",
+                    "granted",
+                    "source",
+                    "changed_at"
+                ],
+                "title": "ConsentOut"
+            },
+            "EventIn": {
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "minLength": 1,
+                        "title": "Name"
+                    },
+                    "properties": {
+                        "additionalProperties": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "integer"
+                                },
+                                {
+                                    "type": "number"
+                                },
+                                {
+                                    "type": "boolean"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ]
+                        },
+                        "type": "object",
+                        "title": "Properties"
+                    },
+                    "occurred_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Occurred At"
+                    },
+                    "event_id": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "uuid"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Event Id",
+                        "description": "The caller's id for the event: a resend lands nothing new"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "name",
+                    "occurred_at"
+                ],
+                "title": "EventIn"
+            },
+            "EventsOut": {
+                "properties": {
+                    "stored": {
+                        "type": "integer",
+                        "title": "Stored"
+                    },
+                    "duplicates": {
+                        "type": "integer",
+                        "title": "Duplicates"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "stored",
+                    "duplicates"
+                ],
+                "title": "EventsOut"
+            },
+            "HTTPValidationError": {
+                "properties": {
+                    "detail": {
+                        "items": {
+                            "$ref": "#/components/schemas/ValidationError"
+                        },
+                        "type": "array",
+                        "title": "Detail"
+                    }
+                },
+                "type": "object",
+                "title": "HTTPValidationError"
+            },
+            "IdentifyIn": {
+                "properties": {
+                    "external_id": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 128,
+                                "minLength": 1
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "External Id",
+                        "description": "The org's own opaque id for the person (never an email)"
+                    },
+                    "email": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 254
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Email",
+                        "description": "Hashed on the way in"
+                    },
+                    "phone": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 32
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Phone",
+                        "description": "E.164 (+ and the country code); hashed"
+                    },
+                    "email_sha256": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Email Sha256",
+                        "description": "The email, already hashed"
+                    },
+                    "phone_sha256": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Phone Sha256",
+                        "description": "The phone, already hashed"
+                    },
+                    "attributes": {
+                        "additionalProperties": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "integer"
+                                },
+                                {
+                                    "type": "number"
+                                },
+                                {
+                                    "type": "boolean"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ]
+                        },
+                        "type": "object",
+                        "title": "Attributes",
+                        "description": "Set or change; a null value removes the attribute"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "title": "IdentifyIn",
+                "description": "Who the person is. At least one of the ids; everything else is optional (ADR 013)."
+            },
+            "IdentifyOut": {
+                "properties": {
+                    "profile_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Profile Id"
+                    },
+                    "created": {
+                        "type": "boolean",
+                        "title": "Created"
+                    },
+                    "conflicts": {
+                        "items": {
+                            "$ref": "#/components/schemas/Conflict"
+                        },
+                        "type": "array",
+                        "title": "Conflicts",
+                        "description": "What wasn't applied because another profile holds it. Nothing is merged on its own: merge the two if they are one person."
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "profile_id",
+                    "created"
+                ],
+                "title": "IdentifyOut"
+            },
+            "ImportOut": {
+                "properties": {
+                    "created": {
+                        "type": "integer",
+                        "title": "Created"
+                    },
+                    "updated": {
+                        "type": "integer",
+                        "title": "Updated"
+                    },
+                    "conflicts": {
+                        "type": "integer",
+                        "title": "Conflicts"
+                    },
+                    "failed": {
+                        "type": "integer",
+                        "title": "Failed"
+                    },
+                    "errors": {
+                        "items": {
+                            "$ref": "#/components/schemas/ImportRowError"
+                        },
+                        "type": "array",
+                        "title": "Errors",
+                        "description": "The first 50 rows that failed, and why"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "created",
+                    "updated",
+                    "conflicts",
+                    "failed",
+                    "errors"
+                ],
+                "title": "ImportOut"
+            },
+            "ImportRowError": {
+                "properties": {
+                    "row": {
+                        "type": "integer",
+                        "title": "Row"
+                    },
+                    "message": {
+                        "type": "string",
+                        "title": "Message"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "row",
+                    "message"
+                ],
+                "title": "ImportRowError"
+            },
+            "InstallConsentIn": {
+                "properties": {
+                    "channel": {
+                        "type": "string",
+                        "enum": [
+                            "push",
+                            "in_app",
+                            "email",
+                            "whatsapp",
+                            "sms",
+                            "telegram"
+                        ],
+                        "title": "Channel"
+                    },
+                    "granted": {
+                        "type": "boolean",
+                        "title": "Granted"
+                    },
+                    "occurred_at": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Occurred At"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "channel",
+                    "granted"
+                ],
+                "title": "InstallConsentIn",
+                "description": "An install's choice before the app identified its user (`X-App-Install`, 479)."
+            },
+            "InstallEventsIn": {
+                "properties": {
+                    "events": {
+                        "items": {
+                            "$ref": "#/components/schemas/EventIn"
+                        },
+                        "type": "array",
+                        "maxItems": 50,
+                        "minItems": 1,
+                        "title": "Events"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "events"
+                ],
+                "title": "InstallEventsIn",
+                "description": "An install's batch before the app identified its user (`X-App-Install`, 479)."
+            },
+            "OrderIn": {
+                "properties": {
+                    "external_id": {
+                        "type": "string",
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "title": "External Id"
+                    },
+                    "order_id": {
+                        "type": "string",
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "title": "Order Id",
+                        "description": "Sending it again updates it"
+                    },
+                    "type": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_]{0,39}$",
+                        "title": "Type",
+                        "description": "`purchase`, `refund`, `subscription`, or the org's own word",
+                        "default": "purchase"
+                    },
+                    "amount_minor": {
+                        "type": "integer",
+                        "maximum": 1000000000000000.0,
+                        "minimum": -1000000000000000.0,
+                        "title": "Amount Minor",
+                        "description": "The total, in minor units"
+                    },
+                    "currency": {
+                        "type": "string",
+                        "pattern": "^[A-Z]{3}$",
+                        "title": "Currency",
+                        "description": "ISO 4217"
+                    },
+                    "items": {
+                        "items": {
+                            "$ref": "#/components/schemas/OrderItem"
+                        },
+                        "type": "array",
+                        "maxItems": 200,
+                        "title": "Items"
+                    },
+                    "occurred_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Occurred At"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "external_id",
+                    "order_id",
+                    "amount_minor",
+                    "currency",
+                    "occurred_at"
+                ],
+                "title": "OrderIn"
+            },
+            "OrderItem": {
+                "properties": {
+                    "sku": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 128
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Sku"
+                    },
+                    "name": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 200
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Name"
+                    },
+                    "quantity": {
+                        "type": "integer",
+                        "maximum": 1000000.0,
+                        "minimum": 1.0,
+                        "title": "Quantity",
+                        "default": 1
+                    },
+                    "amount_minor": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Amount Minor",
+                        "description": "One unit's price, in minor units"
+                    },
+                    "category": {
+                        "anyOf": [
+                            {
+                                "items": {
+                                    "type": "string",
+                                    "maxLength": 80,
+                                    "minLength": 1
+                                },
+                                "type": "array",
+                                "maxItems": 5,
+                                "minItems": 1
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Category",
+                        "description": "The item's category path, broadest first, in the org's own words (`[\"Pharmacy\", \"Medicine\"]`); journeys react to it (479)"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "amount_minor"
+                ],
+                "title": "OrderItem"
+            },
+            "OrdersIn": {
+                "properties": {
+                    "orders": {
+                        "items": {
+                            "$ref": "#/components/schemas/OrderIn"
+                        },
+                        "type": "array",
+                        "maxItems": 100,
+                        "minItems": 1,
+                        "title": "Orders"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "orders"
+                ],
+                "title": "OrdersIn"
+            },
+            "OrdersOut": {
+                "properties": {
+                    "created": {
+                        "type": "integer",
+                        "title": "Created"
+                    },
+                    "updated": {
+                        "type": "integer",
+                        "title": "Updated"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "created",
+                    "updated"
+                ],
+                "title": "OrdersOut"
+            },
+            "ProfileDetail": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Id"
+                    },
+                    "external_id": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "External Id"
+                    },
+                    "install_id": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Install Id",
+                        "description": "An install not identified yet"
+                    },
+                    "has_email": {
+                        "type": "boolean",
+                        "title": "Has Email"
+                    },
+                    "has_phone": {
+                        "type": "boolean",
+                        "title": "Has Phone"
+                    },
+                    "attributes": {
+                        "additionalProperties": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "integer"
+                                },
+                                {
+                                    "type": "number"
+                                },
+                                {
+                                    "type": "boolean"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ]
+                        },
+                        "type": "object",
+                        "title": "Attributes"
+                    },
+                    "country": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Country",
+                        "description": "Their country, standard: ISO 3166-1 alpha-2, read from the `country` attribute however it is written, else a raw phone's code (484)"
+                    },
+                    "birthday": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Birthday",
+                        "description": "Their birthday, standard: the `birthday` attribute read however it is written (`17/05/1990`, `17 May 1990`, `1990-05-17`); null when it names no date"
+                    },
+                    "first_seen": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "First Seen"
+                    },
+                    "last_seen": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Last Seen"
+                    },
+                    "email_sha256": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Email Sha256"
+                    },
+                    "phone_sha256": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Phone Sha256"
+                    },
+                    "merged_external_ids": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Merged External Ids",
+                        "description": "External ids of profiles merged into it"
+                    },
+                    "consents": {
+                        "items": {
+                            "$ref": "#/components/schemas/ConsentOut"
+                        },
+                        "type": "array",
+                        "title": "Consents"
+                    },
+                    "event_count": {
+                        "type": "integer",
+                        "title": "Event Count"
+                    },
+                    "order_count": {
+                        "type": "integer",
+                        "title": "Order Count"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "external_id",
+                    "has_email",
+                    "has_phone",
+                    "attributes",
+                    "first_seen",
+                    "last_seen",
+                    "email_sha256",
+                    "phone_sha256",
+                    "merged_external_ids",
+                    "consents",
+                    "event_count",
+                    "order_count"
+                ],
+                "title": "ProfileDetail"
+            },
+            "SdkEventsIn": {
+                "properties": {
+                    "external_id": {
+                        "type": "string",
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "title": "External Id"
+                    },
+                    "events": {
+                        "items": {
+                            "$ref": "#/components/schemas/EventIn"
+                        },
+                        "type": "array",
+                        "maxItems": 50,
+                        "minItems": 1,
+                        "title": "Events"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "external_id",
+                    "events"
+                ],
+                "title": "SdkEventsIn",
+                "description": "A device's batch: one person, the one the host identified."
+            },
+            "SdkIdentifyOut": {
+                "properties": {
+                    "profile_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Profile Id"
+                    },
+                    "created": {
+                        "type": "boolean",
+                        "title": "Created"
+                    },
+                    "conflicts": {
+                        "items": {
+                            "$ref": "#/components/schemas/Conflict"
+                        },
+                        "type": "array",
+                        "title": "Conflicts",
+                        "description": "What wasn't applied because another profile holds it. Nothing is merged on its own: merge the two if they are one person."
+                    },
+                    "user_token": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "User Token",
+                        "description": "Signed by identity (aud `sdk-user`); null without a hash"
+                    },
+                    "user_token_expires_in": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "User Token Expires In",
+                        "description": "Seconds"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "profile_id",
+                    "created"
+                ],
+                "title": "SdkIdentifyOut",
+                "description": "The SDK's identify. A call with a matching `X-User-Hash` also gets the end user's token,\nwhich other products' SDK routes take as `X-User-Token`."
+            },
+            "ServerEventIn": {
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "minLength": 1,
+                        "title": "Name"
+                    },
+                    "properties": {
+                        "additionalProperties": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "integer"
+                                },
+                                {
+                                    "type": "number"
+                                },
+                                {
+                                    "type": "boolean"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ]
+                        },
+                        "type": "object",
+                        "title": "Properties"
+                    },
+                    "occurred_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Occurred At"
+                    },
+                    "event_id": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "uuid"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Event Id",
+                        "description": "The caller's id for the event: a resend lands nothing new"
+                    },
+                    "external_id": {
+                        "type": "string",
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "title": "External Id"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "name",
+                    "occurred_at",
+                    "external_id"
+                ],
+                "title": "ServerEventIn"
+            },
+            "ServerEventsIn": {
+                "properties": {
+                    "events": {
+                        "items": {
+                            "$ref": "#/components/schemas/ServerEventIn"
+                        },
+                        "type": "array",
+                        "maxItems": 100,
+                        "minItems": 1,
+                        "title": "Events"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "events"
+                ],
+                "title": "ServerEventsIn"
+            },
+            "ValidationError": {
+                "properties": {
+                    "loc": {
+                        "items": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "integer"
+                                }
+                            ]
+                        },
+                        "type": "array",
+                        "title": "Location"
+                    },
+                    "msg": {
+                        "type": "string",
+                        "title": "Message"
+                    },
+                    "type": {
+                        "type": "string",
+                        "title": "Error Type"
+                    },
+                    "input": {
+                        "title": "Input"
+                    },
+                    "ctx": {
+                        "type": "object",
+                        "title": "Context"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "loc",
+                    "msg",
+                    "type"
+                ],
+                "title": "ValidationError"
+            }
+        }
+    }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "f1",
+  "type": "poll",
+  "question": "Lunch?",
+  "options": [
+    "a",
+    "b"
+  ]
+}

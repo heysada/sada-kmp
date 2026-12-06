@@ -1,0 +1,152 @@
+{
+  "data": {
+    "fields": [
+      {
+        "component": "text_field",
+        "kind": "text",
+        "label": "Order number",
+        "name": "order",
+        "required": true,
+        "rules": [
+          {
+            "kind": "max_length",
+            "value": 40
+          }
+        ]
+      },
+      {
+        "component": "number_field",
+        "kind": "integer",
+        "label": "How many",
+        "name": "count",
+        "required": true,
+        "rules": [
+          {
+            "kind": "min",
+            "value": 1
+          },
+          {
+            "kind": "max",
+            "value": 9
+          }
+        ]
+      },
+      {
+        "component": "radio_group",
+        "kind": "select",
+        "label": "Size",
+        "name": "size",
+        "options": [
+          {
+            "label": "Small",
+            "value": "small"
+          },
+          {
+            "label": "Large",
+            "value": "large"
+          }
+        ],
+        "required": true
+      }
+    ]
+  },
+  "lang": "ar",
+  "slot": "flow.form",
+  "view": {
+    "children": [
+      {
+        "field": {
+          "kind": "text",
+          "name": "order",
+          "required": true,
+          "rules": [
+            {
+              "kind": "max_length",
+              "value": 40
+            }
+          ]
+        },
+        "id": "field.0",
+        "props": {
+          "label": "Order number",
+          "required_mark": false
+        },
+        "type": "text_field"
+      },
+      {
+        "field": {
+          "kind": "integer",
+          "name": "count",
+          "required": true,
+          "rules": [
+            {
+              "kind": "min",
+              "value": 1
+            },
+            {
+              "kind": "max",
+              "value": 9
+            }
+          ]
+        },
+        "id": "field.1",
+        "props": {
+          "label": "How many",
+          "required_mark": false
+        },
+        "type": "number_field"
+      },
+      {
+        "field": {
+          "kind": "select",
+          "name": "size",
+          "options": [
+            {
+              "label": "Small",
+              "value": "small"
+            },
+            {
+              "label": "Large",
+              "value": "large"
+            }
+          ],
+          "required": true
+        },
+        "id": "field.2",
+        "props": {
+          "label": "Size",
+          "required_mark": false
+        },
+        "type": "radio_group"
+      },
+      {
+        "action": {
+          "kind": "submit"
+        },
+        "id": "submit",
+        "props": {
+          "label": "متابعة",
+          "variant": "primary"
+        },
+        "states": {
+          "hover": {
+            "background": "{component.button.primary.hover_background}"
+          }
+        },
+        "style": {
+          "background": "{component.button.primary.background}",
+          "border_color": "{component.button.primary.border}",
+          "foreground": "{component.button.primary.foreground}",
+          "width": "fill"
+        },
+        "type": "button"
+      }
+    ],
+    "id": "form",
+    "style": {
+      "gap": 8,
+      "padding": 12
+    },
+    "type": "card"
+  }
+}

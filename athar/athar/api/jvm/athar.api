@@ -1,0 +1,51 @@
+public final class example/athar/errors/Errors {
+	public static final field INSTANCE Lexample/athar/errors/Errors;
+	public final fun addBreadcrumb (Ljava/lang/String;Ljava/lang/String;)V
+	public static synthetic fun addBreadcrumb$default (Lexample/athar/errors/Errors;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)V
+	public final fun captureException (Ljava/lang/Throwable;)Ljava/lang/String;
+	public final fun captureMessage (Ljava/lang/String;Lexample/athar/errors/Level;)Ljava/lang/String;
+	public static synthetic fun captureMessage$default (Lexample/athar/errors/Errors;Ljava/lang/String;Lexample/athar/errors/Level;ILjava/lang/Object;)Ljava/lang/String;
+	public final fun close ()V
+	public final fun grant (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun identify (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun identify$default (Lexample/athar/errors/Errors;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun isCollecting ()Z
+	public final fun revoke (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun sendFeedback (Ljava/lang/String;Ljava/lang/String;)V
+	public static synthetic fun sendFeedback$default (Lexample/athar/errors/Errors;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)V
+	public final fun setEnabled (ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun setTag (Ljava/lang/String;Ljava/lang/String;)V
+}
+
+public final class example/athar/errors/ErrorsOptions {
+	public static final field Companion Lexample/athar/errors/ErrorsOptions$Companion;
+	public static final field DEFAULT_ANR_MILLIS J
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/Double;J)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/Double;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getAnrTimeoutMillis ()J
+	public final fun getDsn ()Ljava/lang/String;
+	public final fun getEnvironment ()Ljava/lang/String;
+	public final fun getRelease ()Ljava/lang/String;
+	public final fun getRequireConsent ()Z
+	public final fun getSampleRate ()Ljava/lang/Double;
+}
+
+public final class example/athar/errors/ErrorsOptions$Companion {
+}
+
+public final class example/athar/errors/Errors_jvmKt {
+	public static final fun init (Lexample/athar/errors/Errors;Lexample/athar/errors/ErrorsOptions;Lexample/sdk/core/KeyValueStore;)V
+	public static synthetic fun init$default (Lexample/athar/errors/Errors;Lexample/athar/errors/ErrorsOptions;Lexample/sdk/core/KeyValueStore;ILjava/lang/Object;)V
+}
+
+public final class example/athar/errors/Level : java/lang/Enum {
+	public static final field Debug Lexample/athar/errors/Level;
+	public static final field Error Lexample/athar/errors/Level;
+	public static final field Fatal Lexample/athar/errors/Level;
+	public static final field Info Lexample/athar/errors/Level;
+	public static final field Warning Lexample/athar/errors/Level;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lexample/athar/errors/Level;
+	public static fun values ()[Lexample/athar/errors/Level;
+}
+

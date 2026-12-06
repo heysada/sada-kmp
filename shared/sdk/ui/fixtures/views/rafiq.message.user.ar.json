@@ -1,0 +1,49 @@
+{
+  "data": {
+    "align": "end",
+    "look": "filled",
+    "text": "Post this on Sunday morning, please."
+  },
+  "lang": "ar",
+  "slot": "rafiq.message.user",
+  "view": {
+    "children": [
+      {
+        "children": [
+          {
+            "id": "said",
+            "props": {
+              "text": "Post this on Sunday morning, please.",
+              "variant": "body"
+            },
+            "style": {
+              "foreground": "{component.bubble.user.foreground}"
+            },
+            "type": "text"
+          }
+        ],
+        "id": "bubble",
+        "style": {
+          "background": "{component.bubble.user.background}",
+          "gap": 10,
+          "max_width": "85%",
+          "padding": [
+            "{component.bubble.user.padding_y}",
+            "{component.bubble.user.padding_x}",
+            "{component.bubble.user.padding_y}",
+            "{component.bubble.user.padding_x}"
+          ],
+          "radius": "{component.bubble.user.radius}",
+          "width": "wrap"
+        },
+        "type": "column"
+      }
+    ],
+    "id": "message",
+    "style": {
+      "align": "end",
+      "gap": 6
+    },
+    "type": "column"
+  }
+}

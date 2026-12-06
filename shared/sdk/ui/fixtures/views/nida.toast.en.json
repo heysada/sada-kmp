@@ -1,0 +1,70 @@
+{
+  "data": {
+    "body": "Order before Thursday.",
+    "count_text": "128",
+    "dir": "ltr",
+    "message_id": "m-1",
+    "test": false,
+    "title": "people bought this today"
+  },
+  "lang": "en",
+  "slot": "nida.toast",
+  "view": {
+    "children": [
+      {
+        "id": "count",
+        "props": {
+          "label": "128",
+          "tone": "success"
+        },
+        "type": "badge"
+      },
+      {
+        "children": [
+          {
+            "id": "title",
+            "props": {
+              "text": "people bought this today",
+              "variant": "subtitle"
+            },
+            "style": {
+              "font_weight": "{font.weight.bold}"
+            },
+            "type": "text"
+          },
+          {
+            "id": "body",
+            "props": {
+              "text": "Order before Thursday.",
+              "variant": "caption"
+            },
+            "type": "text"
+          }
+        ],
+        "id": "words",
+        "style": {
+          "gap": 2,
+          "padding": 0,
+          "width": "fill"
+        },
+        "type": "column"
+      }
+    ],
+    "id": "toast",
+    "props": {
+      "wrap": false
+    },
+    "style": {
+      "align": "center",
+      "gap": 10,
+      "padding": [
+        10,
+        16,
+        10,
+        10
+      ],
+      "radius": "{radius.pill}"
+    },
+    "type": "row"
+  }
+}

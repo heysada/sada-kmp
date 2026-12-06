@@ -1,0 +1,316 @@
+{
+  "id": "1b4e28ba-2fa1-11d2-883f-0016d3cca427",
+  "chat_id": "6fa459ea-ee8a-3ca4-894e-db77e160355e",
+  "author": {
+    "type": "assistant",
+    "id": null,
+    "name": "Helper"
+  },
+  "audience": "ai",
+  "mentions": [],
+  "parts": [
+    {
+      "id": "p1",
+      "type": "text",
+      "markdown": "**Hello** _there_, see [the docs](https://example.com/docs).\n\n- one\n- two"
+    },
+    {
+      "id": "p2",
+      "type": "image",
+      "url": "https://rafiq.example.com/v1/chats/files/abc",
+      "alt": "A receipt",
+      "width": 640,
+      "height": 480
+    },
+    {
+      "id": "p3",
+      "type": "file",
+      "url": "https://rafiq.example.com/v1/chats/files/def",
+      "name": "statement.pdf",
+      "mime": "application/pdf",
+      "size": 48213
+    },
+    {
+      "id": "p4",
+      "type": "audio",
+      "url": "https://rafiq.example.com/v1/chats/files/ghi",
+      "mime": "audio/m4a",
+      "duration_ms": 4200,
+      "transcript": "Send Layla two hundred and fifty"
+    },
+    {
+      "id": "p5",
+      "type": "tool_progress",
+      "call_id": "call-1",
+      "title": "Reading your accounts",
+      "status": "done"
+    },
+    {
+      "id": "p6",
+      "type": "preview",
+      "call_id": "call-2",
+      "tool": "bank.transfer",
+      "args_hash": "sha256:9f86d081884c7d65",
+      "components": [
+        {
+          "type": "column",
+          "gap": 8,
+          "align": "stretch",
+          "children": [
+            {
+              "type": "text",
+              "text": "Transfer",
+              "style": "title"
+            },
+            {
+              "type": "row",
+              "gap": 4,
+              "align": "center",
+              "children": [
+                {
+                  "type": "chip",
+                  "label": "Savings",
+                  "value": "sav",
+                  "selected": true
+                },
+                {
+                  "type": "chip",
+                  "label": "Fees"
+                }
+              ]
+            },
+            {
+              "type": "image",
+              "url": "https://example.com/card.png",
+              "alt": "Card",
+              "width": 120,
+              "height": 80
+            },
+            {
+              "type": "kv",
+              "items": [
+                {
+                  "key": "To",
+                  "value": "Layla"
+                },
+                {
+                  "key": "Amount",
+                  "value": "250.00 SAR"
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                {
+                  "key": "date",
+                  "label": "Date"
+                },
+                {
+                  "key": "amount",
+                  "label": "Amount"
+                },
+                {
+                  "key": "ok",
+                  "label": "Done"
+                }
+              ],
+              "rows": [
+                {
+                  "date": "2026-10-01",
+                  "amount": 120.5,
+                  "ok": true
+                },
+                {
+                  "date": "2026-10-02",
+                  "amount": null,
+                  "ok": false
+                }
+              ]
+            },
+            {
+              "type": "input",
+              "name": "note",
+              "label": "Note",
+              "placeholder": "Optional",
+              "value": null,
+              "multiline": true
+            },
+            {
+              "type": "select",
+              "name": "account",
+              "label": "From",
+              "options": [
+                {
+                  "value": "cur",
+                  "label": "Current"
+                },
+                {
+                  "value": "sav",
+                  "label": "Savings"
+                }
+              ],
+              "multi": false
+            },
+            {
+              "type": "button",
+              "label": "Details",
+              "action": "details",
+              "style": "secondary"
+            }
+          ]
+        }
+      ],
+      "actions": [
+        "confirm",
+        "edit",
+        "refuse"
+      ]
+    },
+    {
+      "id": "p7",
+      "type": "choices",
+      "options": [
+        {
+          "value": "cur",
+          "label": "Current",
+          "description": "Ends in 4410",
+          "image": null
+        },
+        {
+          "value": "sav",
+          "label": "Savings"
+        }
+      ],
+      "multi": false
+    },
+    {
+      "id": "p8",
+      "type": "form",
+      "schema": {
+        "type": "object",
+        "title": "Transfer",
+        "description": "Who and how much",
+        "properties": {
+          "to": {
+            "type": "string",
+            "title": "To",
+            "minLength": 2,
+            "maxLength": 60
+          },
+          "email": {
+            "type": "string",
+            "title": "Email",
+            "format": "email"
+          },
+          "amount": {
+            "type": "number",
+            "title": "Amount",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "count": {
+            "type": "integer",
+            "title": "Times",
+            "minimum": 1,
+            "default": 1
+          },
+          "urgent": {
+            "type": "boolean",
+            "title": "Urgent",
+            "default": false
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency",
+            "enum": [
+              "SAR",
+              "USD"
+            ],
+            "enumNames": [
+              "Riyal",
+              "Dollar"
+            ],
+            "default": "SAR"
+          }
+        },
+        "required": [
+          "to",
+          "amount"
+        ]
+      },
+      "submit_label": "Continue"
+    },
+    {
+      "id": "p9",
+      "type": "gallery",
+      "items": [
+        {
+          "id": "g1",
+          "url": "https://example.com/1.png",
+          "alt": "Blue"
+        },
+        {
+          "id": "g2",
+          "url": "https://example.com/2.png"
+        }
+      ],
+      "select": "many"
+    },
+    {
+      "id": "p10",
+      "type": "copy",
+      "text": "SA03 8000 0000 6080 1016 7519",
+      "lang": null
+    },
+    {
+      "id": "p11",
+      "type": "citation",
+      "source": "Fees policy",
+      "title": "Transfer fees",
+      "url": "https://example.com/fees",
+      "snippet": "Transfers inside the bank are free."
+    },
+    {
+      "id": "p12",
+      "type": "ui",
+      "components": [
+        {
+          "type": "text",
+          "text": "Pick one",
+          "style": "body"
+        },
+        {
+          "type": "button",
+          "label": "Yes",
+          "action": "yes",
+          "style": "primary"
+        },
+        {
+          "type": "button",
+          "label": "No",
+          "action": "no",
+          "style": "danger"
+        }
+      ]
+    },
+    {
+      "id": "p13",
+      "type": "ui_resource",
+      "uri": "ui://bank/statement",
+      "connection_id": "conn-1"
+    },
+    {
+      "id": "p14",
+      "type": "error",
+      "code": "tool_failed",
+      "message": "The bank didn't answer.",
+      "hint": "Try again in a minute.",
+      "context": { "vendor": "bank" }
+    }
+  ],
+  "reply_to": null,
+  "edited_at": null,
+  "regenerated_from": null,
+  "created_at": "2026-10-12T09:30:00Z"
+}

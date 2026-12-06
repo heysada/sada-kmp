@@ -1,0 +1,85 @@
+{
+  "data": {
+    "columns": [
+      {
+        "key": "day",
+        "label": "Day"
+      },
+      {
+        "key": "posts",
+        "label": "Posts"
+      },
+      {
+        "key": "url",
+        "label": "Link"
+      }
+    ],
+    "more": {
+      "$args": {
+        "n": 50,
+        "total": 61
+      },
+      "$key": "chat.list.more"
+    },
+    "rows": [
+      {
+        "day": "Sunday",
+        "posts": "4",
+        "url": "https://example.com/sun"
+      },
+      {
+        "day": "Monday",
+        "posts": "2",
+        "url": ""
+      }
+    ]
+  },
+  "lang": "ar",
+  "slot": "rafiq.table",
+  "view": {
+    "children": [
+      {
+        "id": "grid",
+        "props": {
+          "columns": [
+            {
+              "key": "day",
+              "label": "Day"
+            },
+            {
+              "key": "posts",
+              "label": "Posts"
+            },
+            {
+              "key": "url",
+              "label": "Link"
+            }
+          ],
+          "rows": [
+            {
+              "day": "Sunday",
+              "posts": "4",
+              "url": "https://example.com/sun"
+            },
+            {
+              "day": "Monday",
+              "posts": "2",
+              "url": ""
+            }
+          ]
+        },
+        "type": "table"
+      },
+      {
+        "id": "more",
+        "props": {
+          "text": "يظهر 50 من 61",
+          "variant": "caption"
+        },
+        "type": "text"
+      }
+    ],
+    "id": "table",
+    "type": "card"
+  }
+}

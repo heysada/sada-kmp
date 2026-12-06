@@ -1,0 +1,111 @@
+{
+  "data": {
+    "limit": {
+      "hint": "Ask an admin.",
+      "support_url": "https://example.com/support",
+      "what": {
+        "$key": "chat.limit.plan"
+      }
+    }
+  },
+  "lang": "ar",
+  "slot": "rafiq.error",
+  "view": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "id": "limit_what",
+                "props": {
+                  "text": "بلغت حدّ باقتك",
+                  "variant": "body"
+                },
+                "style": {
+                  "font_size": "{font.size.activity}",
+                  "foreground": "{color.danger}"
+                },
+                "type": "text"
+              },
+              {
+                "children": [
+                  {
+                    "id": "limit_hint_dash",
+                    "props": {
+                      "text": "—",
+                      "variant": "body"
+                    },
+                    "style": {
+                      "font_size": "{font.size.activity}",
+                      "foreground": "{color.danger}"
+                    },
+                    "type": "text"
+                  },
+                  {
+                    "id": "limit_hint",
+                    "props": {
+                      "text": "Ask an admin.",
+                      "variant": "body"
+                    },
+                    "style": {
+                      "font_size": "{font.size.activity}",
+                      "foreground": "{color.danger}"
+                    },
+                    "type": "text"
+                  }
+                ],
+                "id": "limit_hint_box",
+                "props": {
+                  "wrap": true
+                },
+                "style": {
+                  "align": "start",
+                  "gap": 3
+                },
+                "type": "row"
+              }
+            ],
+            "id": "limit_line",
+            "props": {
+              "wrap": true
+            },
+            "style": {
+              "align": "start",
+              "gap": 3
+            },
+            "type": "row"
+          },
+          {
+            "action": {
+              "kind": "link",
+              "url": "https://example.com/support"
+            },
+            "id": "limit_support",
+            "props": {
+              "label": "تواصل مع الدعم لإعادة ضبطه أو رفعه"
+            },
+            "style": {
+              "font_size": "{font.size.activity}"
+            },
+            "type": "link"
+          }
+        ],
+        "id": "limit",
+        "props": {
+          "wrap": true
+        },
+        "style": {
+          "align": "start",
+          "gap": 9
+        },
+        "type": "row"
+      }
+    ],
+    "id": "error",
+    "style": {
+      "gap": 0
+    },
+    "type": "column"
+  }
+}

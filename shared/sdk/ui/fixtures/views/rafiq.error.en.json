@@ -1,0 +1,112 @@
+{
+  "data": {
+    "limit": {
+      "resets_at": "2026-10-19T11:40:00Z",
+      "support_url": "https://example.com/support",
+      "what": {
+        "$key": "chat.limit.plan"
+      }
+    }
+  },
+  "lang": "en",
+  "slot": "rafiq.error",
+  "view": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "id": "limit_what",
+                "props": {
+                  "text": "Reached your plan's limit",
+                  "variant": "body"
+                },
+                "style": {
+                  "font_size": "{font.size.activity}",
+                  "foreground": "{color.danger}"
+                },
+                "type": "text"
+              },
+              {
+                "children": [
+                  {
+                    "id": "limit_resets_dash",
+                    "props": {
+                      "text": "—",
+                      "variant": "body"
+                    },
+                    "style": {
+                      "font_size": "{font.size.activity}",
+                      "foreground": "{color.danger}"
+                    },
+                    "type": "text"
+                  },
+                  {
+                    "id": "limit_resets",
+                    "props": {
+                      "format": "reset",
+                      "text": "resets at {time}",
+                      "value": "2026-10-19T11:40:00Z"
+                    },
+                    "style": {
+                      "font_size": "{font.size.activity}",
+                      "foreground": "{color.danger}"
+                    },
+                    "type": "time"
+                  }
+                ],
+                "id": "limit_resets_box",
+                "props": {
+                  "wrap": true
+                },
+                "style": {
+                  "align": "start",
+                  "gap": 3
+                },
+                "type": "row"
+              }
+            ],
+            "id": "limit_line",
+            "props": {
+              "wrap": true
+            },
+            "style": {
+              "align": "start",
+              "gap": 3
+            },
+            "type": "row"
+          },
+          {
+            "action": {
+              "kind": "link",
+              "url": "https://example.com/support"
+            },
+            "id": "limit_support",
+            "props": {
+              "label": "Contact support to reset or raise it"
+            },
+            "style": {
+              "font_size": "{font.size.activity}"
+            },
+            "type": "link"
+          }
+        ],
+        "id": "limit",
+        "props": {
+          "wrap": true
+        },
+        "style": {
+          "align": "start",
+          "gap": 9
+        },
+        "type": "row"
+      }
+    ],
+    "id": "error",
+    "style": {
+      "gap": 0
+    },
+    "type": "column"
+  }
+}

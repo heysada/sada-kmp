@@ -1,0 +1,28 @@
+# The set sdk/kmp/core builds with (its gradle/libs.versions.toml), so the core and this library
+# embed in one app without a second Kotlin. A host inherits every dependency: they stay few.
+[versions]
+agp        = "9.3.1"
+kotlin     = "2.4.20"
+coroutines = "1.11.0"
+# The official Sentry SDK for Android and the JVM (MIT), set up with the app's Sentry DSN.
+sentry     = "8.62.0"
+spotless   = "8.10.3"
+ktlint     = "1.8.0"
+detekt     = "2.0.0-alpha.6"
+
+[libraries]
+kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "coroutines" }
+kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutines" }
+# The shared core, built from sdk/kmp/core (an included build).
+sdk-core                = { group = "com.heysada", name = "core" }
+# Uncaught exceptions, ANRs, native (NDK) crashes, sessions; session replay is left out.
+sentry-android-core     = { group = "io.sentry", name = "sentry-android-core", version.ref = "sentry" }
+sentry-android-ndk      = { group = "io.sentry", name = "sentry-android-ndk", version.ref = "sentry" }
+sentry-jvm              = { group = "io.sentry", name = "sentry", version.ref = "sentry" }
+
+[plugins]
+android-application  = { id = "com.android.application", version.ref = "agp" }
+android-kmp-library  = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+spotless             = { id = "com.diffplug.spotless", version.ref = "spotless" }
+detekt               = { id = "dev.detekt", version.ref = "detekt" }

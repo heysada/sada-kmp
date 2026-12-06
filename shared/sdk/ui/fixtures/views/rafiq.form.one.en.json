@@ -1,0 +1,174 @@
+{
+  "data": {
+    "fields": [
+      {
+        "component": "multi_select",
+        "kind": "multi_select",
+        "label": "Topics",
+        "name": "topics",
+        "options": [
+          {
+            "label": "News",
+            "value": "x"
+          },
+          {
+            "label": "Offers",
+            "value": "y"
+          }
+        ],
+        "required": true,
+        "rules": [
+          {
+            "kind": "min_items",
+            "message": {
+              "$args": {
+                "n": 1
+              },
+              "$key": "chat.form.min_items"
+            },
+            "value": 1
+          }
+        ]
+      }
+    ],
+    "submit_label": "Save"
+  },
+  "lang": "en",
+  "slot": "rafiq.form",
+  "view": {
+    "children": [
+      {
+        "children": [
+          {
+            "field": {
+              "kind": "multi_select",
+              "name": "topics",
+              "options": [
+                {
+                  "label": "News",
+                  "value": "x"
+                },
+                {
+                  "label": "Offers",
+                  "value": "y"
+                }
+              ],
+              "required": true,
+              "rules": [
+                {
+                  "kind": "min_items",
+                  "message": "Choose at least 1.",
+                  "value": 1
+                }
+              ]
+            },
+            "id": "field.0",
+            "props": {
+              "label": "Topics"
+            },
+            "type": "multi_select"
+          },
+          {
+            "children": [
+              {
+                "action": {
+                  "form": "steps",
+                  "kind": "back"
+                },
+                "id": "back",
+                "props": {
+                  "label": "Back",
+                  "variant": "secondary"
+                },
+                "type": "button"
+              },
+              {
+                "id": "grow",
+                "props": {
+                  "grow": true
+                },
+                "type": "spacer"
+              },
+              {
+                "action": {
+                  "form": "steps",
+                  "kind": "skip"
+                },
+                "id": "skip",
+                "props": {
+                  "label": "Skip",
+                  "variant": "secondary"
+                },
+                "type": "button"
+              },
+              {
+                "action": {
+                  "form": "steps",
+                  "kind": "next"
+                },
+                "id": "next",
+                "props": {
+                  "label": "Next",
+                  "variant": "primary"
+                },
+                "states": {
+                  "hover": {
+                    "background": "{component.button.primary.hover_background}"
+                  }
+                },
+                "style": {
+                  "background": "{component.button.primary.background}",
+                  "border_color": "{component.button.primary.border}",
+                  "foreground": "{component.button.primary.foreground}"
+                },
+                "type": "button"
+              },
+              {
+                "action": {
+                  "form": "steps",
+                  "kind": "submit"
+                },
+                "id": "submit",
+                "props": {
+                  "label": "Save",
+                  "variant": "primary"
+                },
+                "states": {
+                  "hover": {
+                    "background": "{component.button.primary.hover_background}"
+                  }
+                },
+                "style": {
+                  "background": "{component.button.primary.background}",
+                  "border_color": "{component.button.primary.border}",
+                  "foreground": "{component.button.primary.foreground}"
+                },
+                "type": "button"
+              }
+            ],
+            "id": "nav",
+            "props": {
+              "wrap": true
+            },
+            "style": {
+              "align": "center",
+              "gap": 8
+            },
+            "type": "row"
+          }
+        ],
+        "id": "steps",
+        "props": {
+          "mode": "steps",
+          "review": true
+        },
+        "type": "stepper"
+      }
+    ],
+    "id": "form",
+    "style": {
+      "gap": 12
+    },
+    "type": "card"
+  }
+}

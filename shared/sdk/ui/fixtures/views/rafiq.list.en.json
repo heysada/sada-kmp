@@ -1,0 +1,219 @@
+{
+  "data": {
+    "items": [
+      {
+        "buttons": [
+          {
+            "action": "edit.a",
+            "label": "Edit",
+            "tone": "secondary"
+          }
+        ],
+        "fields": [
+          {
+            "label": "Status",
+            "value": "Sent"
+          }
+        ],
+        "image": {
+          "alt": "Morning post",
+          "url": "https://example.com/a.png"
+        },
+        "title": "Morning post"
+      },
+      {
+        "fields": [
+          {
+            "label": "Status",
+            "value": "Waiting"
+          }
+        ],
+        "pending": "Image on its way",
+        "title": "Evening post"
+      }
+    ],
+    "more": {
+      "$args": {
+        "n": 2,
+        "total": 23
+      },
+      "$key": "chat.list.more"
+    }
+  },
+  "lang": "en",
+  "slot": "rafiq.list",
+  "view": {
+    "children": [
+      {
+        "children": [
+          {
+            "id": "thumb.0",
+            "props": {
+              "alt": "Morning post",
+              "fit": "crop",
+              "height": 96,
+              "url": "https://example.com/a.png",
+              "width": 96
+            },
+            "type": "image"
+          },
+          {
+            "children": [
+              {
+                "id": "title.0",
+                "props": {
+                  "text": "Morning post",
+                  "variant": "subtitle"
+                },
+                "type": "text"
+              },
+              {
+                "id": "fields.0",
+                "props": {
+                  "items": [
+                    {
+                      "label": "Status",
+                      "value": "Sent"
+                    }
+                  ]
+                },
+                "type": "kv"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "action": {
+                          "kind": "answer",
+                          "value": "edit.a"
+                        },
+                        "id": "item_button_secondary.0.0",
+                        "props": {
+                          "label": "Edit",
+                          "variant": "secondary"
+                        },
+                        "states": {
+                          "hover": {
+                            "background": "{component.button.secondary.hover_background}"
+                          }
+                        },
+                        "style": {
+                          "background": "{component.button.secondary.background}",
+                          "border_color": "{component.button.secondary.border}",
+                          "foreground": "{component.button.secondary.foreground}"
+                        },
+                        "type": "button"
+                      }
+                    ],
+                    "id": "item_button.0.0",
+                    "type": "row"
+                  }
+                ],
+                "id": "item_buttons.0",
+                "props": {
+                  "wrap": true
+                },
+                "style": {
+                  "gap": 8
+                },
+                "type": "row"
+              }
+            ],
+            "id": "words.0",
+            "style": {
+              "gap": 4
+            },
+            "type": "column"
+          }
+        ],
+        "id": "item.0",
+        "props": {
+          "wrap": false
+        },
+        "style": {
+          "align": "start",
+          "gap": 12
+        },
+        "type": "row"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "id": "thumb_spinner.1",
+                "type": "spinner"
+              },
+              {
+                "id": "thumb_pending.1",
+                "props": {
+                  "text": "Image on its way",
+                  "variant": "caption"
+                },
+                "type": "text"
+              }
+            ],
+            "id": "thumb_box.1",
+            "style": {
+              "align": "center",
+              "gap": 6,
+              "justify": "center",
+              "min_height": 96,
+              "width": 96
+            },
+            "type": "column"
+          },
+          {
+            "children": [
+              {
+                "id": "title.1",
+                "props": {
+                  "text": "Evening post",
+                  "variant": "subtitle"
+                },
+                "type": "text"
+              },
+              {
+                "id": "fields.1",
+                "props": {
+                  "items": [
+                    {
+                      "label": "Status",
+                      "value": "Waiting"
+                    }
+                  ]
+                },
+                "type": "kv"
+              }
+            ],
+            "id": "words.1",
+            "style": {
+              "gap": 4
+            },
+            "type": "column"
+          }
+        ],
+        "id": "item.1",
+        "props": {
+          "wrap": false
+        },
+        "style": {
+          "align": "start",
+          "gap": 12
+        },
+        "type": "row"
+      },
+      {
+        "id": "more",
+        "props": {
+          "text": "Showing 2 of 23",
+          "variant": "caption"
+        },
+        "type": "text"
+      }
+    ],
+    "id": "list",
+    "type": "card"
+  }
+}

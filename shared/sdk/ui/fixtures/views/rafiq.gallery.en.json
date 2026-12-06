@@ -1,0 +1,82 @@
+{
+  "data": {
+    "items": [
+      {
+        "alt": "A blue logo",
+        "id": "1",
+        "url": "https://example.com/1.png"
+      },
+      {
+        "id": "2",
+        "url": "https://example.com/2.png"
+      }
+    ],
+    "kind": "select"
+  },
+  "lang": "en",
+  "slot": "rafiq.gallery",
+  "view": {
+    "children": [
+      {
+        "field": {
+          "kind": "select",
+          "name": "picked"
+        },
+        "id": "pictures",
+        "props": {
+          "items": [
+            {
+              "alt": "A blue logo",
+              "id": "1",
+              "url": "https://example.com/1.png"
+            },
+            {
+              "id": "2",
+              "url": "https://example.com/2.png"
+            }
+          ]
+        },
+        "type": "gallery"
+      },
+      {
+        "children": [
+          {
+            "action": {
+              "form": "pictures",
+              "kind": "submit"
+            },
+            "id": "choose",
+            "props": {
+              "label": "Choose",
+              "variant": "primary"
+            },
+            "states": {
+              "hover": {
+                "background": "{component.button.primary.hover_background}"
+              }
+            },
+            "style": {
+              "background": "{component.button.primary.background}",
+              "border_color": "{component.button.primary.border}",
+              "foreground": "{component.button.primary.foreground}"
+            },
+            "type": "button"
+          }
+        ],
+        "id": "actions",
+        "props": {
+          "wrap": true
+        },
+        "style": {
+          "gap": 8
+        },
+        "type": "row"
+      }
+    ],
+    "id": "gallery",
+    "style": {
+      "gap": 12
+    },
+    "type": "column"
+  }
+}

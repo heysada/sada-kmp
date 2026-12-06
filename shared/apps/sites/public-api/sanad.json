@@ -1,0 +1,3193 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "Sanad public API",
+        "version": "0.1.0"
+    },
+    "paths": {
+        "/sdk/v1/config": {
+            "get": {
+                "tags": [
+                    "sdk"
+                ],
+                "summary": "The app's look, languages and screenshot mode",
+                "operationId": "config_sdk_v1_config_get",
+                "parameters": [
+                    {
+                        "name": "lang",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 35
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "description": "The language the SDK shows the sheet in; one the app doesn't offer falls back to Accept-Language, then the app's first",
+                            "title": "Lang"
+                        },
+                        "description": "The language the SDK shows the sheet in; one the app doesn't offer falls back to Accept-Language, then the app's first"
+                    },
+                    {
+                        "name": "accept-language",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Accept-Language"
+                        }
+                    },
+                    {
+                        "name": "X-App-Key",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Key"
+                        }
+                    },
+                    {
+                        "name": "origin",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Origin"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConfigOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/sdk/v1/design/bundle": {
+            "get": {
+                "tags": [
+                    "sdk"
+                ],
+                "summary": "The app's design: its theme, components and templates (ETag)",
+                "description": "The app's layer over the org's (`sanad:<app id>`).",
+                "operationId": "design_bundle_sdk_v1_design_bundle_get",
+                "parameters": [
+                    {
+                        "name": "if-none-match",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "If-None-Match"
+                        }
+                    },
+                    {
+                        "name": "X-App-Key",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Key"
+                        }
+                    },
+                    {
+                        "name": "origin",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Origin"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DesignBundleOut"
+                                }
+                            }
+                        }
+                    },
+                    "304": {
+                        "description": "Not modified: the If-None-Match ETag is the current version"
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/sdk/v1/tickets": {
+            "post": {
+                "tags": [
+                    "sdk"
+                ],
+                "summary": "Send a contact message: `payload` (JSON) and at most one `screenshot`",
+                "description": "With the user's verified token (`X-User-Token`) the conversation is theirs on every install\nthey sign in on.",
+                "operationId": "create_ticket_sdk_v1_tickets_post",
+                "parameters": [
+                    {
+                        "name": "X-App-Install",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 64
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Install"
+                        }
+                    },
+                    {
+                        "name": "X-App-Key",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Key"
+                        }
+                    },
+                    {
+                        "name": "origin",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Origin"
+                        }
+                    },
+                    {
+                        "name": "X-User-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 8192
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-User-Token"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Body_create_ticket_sdk_v1_tickets_post"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TicketCreatedOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/sdk/v1/answers": {
+            "post": {
+                "tags": [
+                    "sdk"
+                ],
+                "summary": "Ask the app's help assistant: grounded in its help content, or silent",
+                "operationId": "answer_sdk_v1_answers_post",
+                "parameters": [
+                    {
+                        "name": "X-App-Install",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 64
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Install"
+                        }
+                    },
+                    {
+                        "name": "X-App-Key",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Key"
+                        }
+                    },
+                    {
+                        "name": "origin",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Origin"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AnswerIn"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AnswerOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/sdk/v1/conversations": {
+            "get": {
+                "tags": [
+                    "sdk"
+                ],
+                "summary": "The user's conversations, newest first",
+                "operationId": "list_conversations_sdk_v1_conversations_get",
+                "parameters": [
+                    {
+                        "name": "user_id",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 128
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "description": "The identified user, without a verified token: opens their proactive ones on this install",
+                            "title": "User Id"
+                        },
+                        "description": "The identified user, without a verified token: opens their proactive ones on this install"
+                    },
+                    {
+                        "name": "X-App-Key",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Key"
+                        }
+                    },
+                    {
+                        "name": "origin",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Origin"
+                        }
+                    },
+                    {
+                        "name": "X-App-Install",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 64
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Install"
+                        }
+                    },
+                    {
+                        "name": "X-User-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 8192
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-User-Token"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ConversationOut"
+                                    },
+                                    "title": "Response List Conversations Sdk V1 Conversations Get"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/sdk/v1/conversations/{conversation_id}": {
+            "get": {
+                "tags": [
+                    "sdk"
+                ],
+                "summary": "One conversation's messages",
+                "operationId": "get_conversation_sdk_v1_conversations__conversation_id__get",
+                "parameters": [
+                    {
+                        "name": "conversation_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "title": "Conversation Id"
+                        }
+                    },
+                    {
+                        "name": "X-App-Key",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Key"
+                        }
+                    },
+                    {
+                        "name": "origin",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Origin"
+                        }
+                    },
+                    {
+                        "name": "X-App-Install",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 64
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Install"
+                        }
+                    },
+                    {
+                        "name": "X-User-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 8192
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-User-Token"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConversationDetail"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/sdk/v1/conversations/{conversation_id}/messages": {
+            "post": {
+                "tags": [
+                    "sdk"
+                ],
+                "summary": "Write in a conversation; a closed one reopens",
+                "operationId": "post_message_sdk_v1_conversations__conversation_id__messages_post",
+                "parameters": [
+                    {
+                        "name": "conversation_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "title": "Conversation Id"
+                        }
+                    },
+                    {
+                        "name": "X-App-Key",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Key"
+                        }
+                    },
+                    {
+                        "name": "origin",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Origin"
+                        }
+                    },
+                    {
+                        "name": "X-App-Install",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 64
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Install"
+                        }
+                    },
+                    {
+                        "name": "X-User-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 8192
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-User-Token"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MessageIn"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/sanad_support__sdk__conversations__MessageOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/sdk/v1/conversations/{conversation_id}/attachments": {
+            "post": {
+                "tags": [
+                    "sdk"
+                ],
+                "summary": "Send an image (a PNG or a JPEG), with words or without",
+                "operationId": "post_attachment_sdk_v1_conversations__conversation_id__attachments_post",
+                "parameters": [
+                    {
+                        "name": "conversation_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "title": "Conversation Id"
+                        }
+                    },
+                    {
+                        "name": "X-App-Key",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Key"
+                        }
+                    },
+                    {
+                        "name": "origin",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Origin"
+                        }
+                    },
+                    {
+                        "name": "X-App-Install",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 64
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Install"
+                        }
+                    },
+                    {
+                        "name": "X-User-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 8192
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-User-Token"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Body_post_attachment_sdk_v1_conversations__conversation_id__attachments_post"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/sanad_support__sdk__conversations__MessageOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/sdk/v1/conversations/{conversation_id}/typing": {
+            "post": {
+                "tags": [
+                    "sdk"
+                ],
+                "summary": "The user is typing: the team sees it for a few seconds (send at most every 3 s)",
+                "operationId": "user_typing_sdk_v1_conversations__conversation_id__typing_post",
+                "parameters": [
+                    {
+                        "name": "conversation_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "title": "Conversation Id"
+                        }
+                    },
+                    {
+                        "name": "X-App-Key",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Key"
+                        }
+                    },
+                    {
+                        "name": "origin",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Origin"
+                        }
+                    },
+                    {
+                        "name": "X-App-Install",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 64
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Install"
+                        }
+                    },
+                    {
+                        "name": "X-User-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 8192
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-User-Token"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Successful Response"
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/sdk/v1/conversations/{conversation_id}/seen": {
+            "post": {
+                "tags": [
+                    "sdk"
+                ],
+                "summary": "The user has read the conversation up to a message: its unread count drops",
+                "operationId": "user_seen_sdk_v1_conversations__conversation_id__seen_post",
+                "parameters": [
+                    {
+                        "name": "conversation_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "title": "Conversation Id"
+                        }
+                    },
+                    {
+                        "name": "X-App-Key",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Key"
+                        }
+                    },
+                    {
+                        "name": "origin",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Origin"
+                        }
+                    },
+                    {
+                        "name": "X-App-Install",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 64
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Install"
+                        }
+                    },
+                    {
+                        "name": "X-User-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 8192
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-User-Token"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SeenIn"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "204": {
+                        "description": "Successful Response"
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/sdk/v1/unread": {
+            "get": {
+                "tags": [
+                    "sdk"
+                ],
+                "summary": "The user's unread messages: the launcher's badge",
+                "operationId": "get_unread_sdk_v1_unread_get",
+                "parameters": [
+                    {
+                        "name": "X-App-Key",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Key"
+                        }
+                    },
+                    {
+                        "name": "origin",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Origin"
+                        }
+                    },
+                    {
+                        "name": "X-App-Install",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 64
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Install"
+                        }
+                    },
+                    {
+                        "name": "X-User-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 8192
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-User-Token"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnreadOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/sdk/v1/attachments/{attachment_id}": {
+            "get": {
+                "tags": [
+                    "sdk"
+                ],
+                "summary": "An image of a conversation, through the signed link a message carries",
+                "description": "An image through its signed link; an expired or forged link is a bare 404.",
+                "operationId": "sdk_get_attachment",
+                "parameters": [
+                    {
+                        "name": "attachment_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "title": "Attachment Id"
+                        }
+                    },
+                    {
+                        "name": "org",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "title": "Org"
+                        }
+                    },
+                    {
+                        "name": "exp",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Exp"
+                        }
+                    },
+                    {
+                        "name": "sig",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Sig"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response"
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/sdk/v1/callbacks": {
+            "post": {
+                "tags": [
+                    "sdk"
+                ],
+                "summary": "Ask the team to call back: a number, what it's about, and when suits",
+                "operationId": "request_callback_sdk_v1_callbacks_post",
+                "parameters": [
+                    {
+                        "name": "X-App-Install",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 64
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Install"
+                        }
+                    },
+                    {
+                        "name": "X-App-Key",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Key"
+                        }
+                    },
+                    {
+                        "name": "origin",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Origin"
+                        }
+                    },
+                    {
+                        "name": "X-User-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 8192
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-User-Token"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CallbackIn"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CallbackOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/sdk/v1/home": {
+            "get": {
+                "tags": [
+                    "sdk"
+                ],
+                "summary": "The messenger's home: greeting, team, help center, latest",
+                "operationId": "home_sdk_v1_home_get",
+                "parameters": [
+                    {
+                        "name": "lang",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 35
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Lang"
+                        }
+                    },
+                    {
+                        "name": "accept-language",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Accept-Language"
+                        }
+                    },
+                    {
+                        "name": "X-App-Key",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Key"
+                        }
+                    },
+                    {
+                        "name": "origin",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Origin"
+                        }
+                    },
+                    {
+                        "name": "X-App-Install",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 64
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Install"
+                        }
+                    },
+                    {
+                        "name": "X-User-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 8192
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-User-Token"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HomeOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/sdk/v1/articles": {
+            "get": {
+                "tags": [
+                    "sdk"
+                ],
+                "summary": "The app's help articles: a collection's, or those matching q",
+                "operationId": "list_articles_sdk_v1_articles_get",
+                "parameters": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 200
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "description": "Words to find",
+                            "title": "Q"
+                        },
+                        "description": "Words to find"
+                    },
+                    {
+                        "name": "collection",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 80
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Collection"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "maximum": 50,
+                            "minimum": 1,
+                            "default": 20,
+                            "title": "Limit"
+                        }
+                    },
+                    {
+                        "name": "lang",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 35
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Lang"
+                        }
+                    },
+                    {
+                        "name": "accept-language",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Accept-Language"
+                        }
+                    },
+                    {
+                        "name": "X-App-Key",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Key"
+                        }
+                    },
+                    {
+                        "name": "origin",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Origin"
+                        }
+                    },
+                    {
+                        "name": "X-App-Install",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 64
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Install"
+                        }
+                    },
+                    {
+                        "name": "X-User-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 8192
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-User-Token"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ArticleCardOut"
+                                    },
+                                    "title": "Response List Articles Sdk V1 Articles Get"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/sdk/v1/articles/{article_id}": {
+            "get": {
+                "tags": [
+                    "sdk"
+                ],
+                "summary": "One help article, to read in the messenger",
+                "operationId": "get_article_sdk_v1_articles__article_id__get",
+                "parameters": [
+                    {
+                        "name": "article_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "title": "Article Id"
+                        }
+                    },
+                    {
+                        "name": "X-App-Key",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Key"
+                        }
+                    },
+                    {
+                        "name": "origin",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Origin"
+                        }
+                    },
+                    {
+                        "name": "X-App-Install",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 64
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Install"
+                        }
+                    },
+                    {
+                        "name": "X-User-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 8192
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-User-Token"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ArticleViewOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/sdk/v1/events": {
+            "get": {
+                "tags": [
+                    "sdk"
+                ],
+                "summary": "The user's conversations as they happen (server-sent events; read with a streaming fetch, since it needs the app key)",
+                "operationId": "events_sdk_v1_events_get",
+                "parameters": [
+                    {
+                        "name": "conversation_id",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "format": "uuid"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "description": "Only this conversation's events",
+                            "title": "Conversation Id"
+                        },
+                        "description": "Only this conversation's events"
+                    },
+                    {
+                        "name": "Last-Event-ID",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 20
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Last-Event-Id"
+                        }
+                    },
+                    {
+                        "name": "X-App-Key",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Key"
+                        }
+                    },
+                    {
+                        "name": "origin",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Origin"
+                        }
+                    },
+                    {
+                        "name": "X-App-Install",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 64
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-App-Install"
+                        }
+                    },
+                    {
+                        "name": "X-User-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 8192
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-User-Token"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Events: `message`, `unread`, `typing`, `seen`, `status`; a `message` event's `id` is its time in milliseconds (send it back as `Last-Event-ID`)",
+                        "content": {
+                            "text/event-stream": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "AnswerIn": {
+                "properties": {
+                    "question": {
+                        "type": "string",
+                        "maxLength": 1000,
+                        "minLength": 1,
+                        "title": "Question"
+                    },
+                    "history": {
+                        "items": {
+                            "$ref": "#/components/schemas/Turn"
+                        },
+                        "type": "array",
+                        "maxItems": 6,
+                        "title": "History"
+                    },
+                    "language": {
+                        "type": "string",
+                        "enum": [
+                            "en",
+                            "ar"
+                        ],
+                        "title": "Language",
+                        "default": "en"
+                    },
+                    "flows": {
+                        "type": "boolean",
+                        "title": "Flows",
+                        "description": "Ignored: the assistant offers no flows. Accepted so that SDKs which send it keep working.",
+                        "default": false,
+                        "deprecated": true
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "question"
+                ],
+                "title": "AnswerIn",
+                "description": "The SDK's question: one question, the session's recent turns, the user's language."
+            },
+            "AnswerOut": {
+                "properties": {
+                    "answered": {
+                        "type": "boolean",
+                        "title": "Answered"
+                    },
+                    "text": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Text"
+                    },
+                    "sources": {
+                        "items": {
+                            "$ref": "#/components/schemas/Source"
+                        },
+                        "type": "array",
+                        "title": "Sources"
+                    },
+                    "reason": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "enum": [
+                                    "no_match",
+                                    "not_in_content",
+                                    "unavailable",
+                                    "limit"
+                                ]
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Reason"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "answered"
+                ],
+                "title": "AnswerOut"
+            },
+            "ArticleCardOut": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Id"
+                    },
+                    "title": {
+                        "type": "string",
+                        "title": "Title"
+                    },
+                    "excerpt": {
+                        "type": "string",
+                        "title": "Excerpt",
+                        "description": "The body's first words"
+                    },
+                    "collection": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Collection"
+                    },
+                    "url": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Url"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Updated At"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "title",
+                    "excerpt",
+                    "collection",
+                    "url",
+                    "updated_at"
+                ],
+                "title": "ArticleCardOut"
+            },
+            "ArticleViewOut": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Id"
+                    },
+                    "title": {
+                        "type": "string",
+                        "title": "Title"
+                    },
+                    "body": {
+                        "type": "string",
+                        "title": "Body"
+                    },
+                    "collection": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Collection"
+                    },
+                    "url": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Url"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Updated At"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "title",
+                    "body",
+                    "collection",
+                    "url",
+                    "updated_at"
+                ],
+                "title": "ArticleViewOut"
+            },
+            "AttachmentLink": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Id"
+                    },
+                    "content_type": {
+                        "type": "string",
+                        "title": "Content Type"
+                    },
+                    "name": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Name"
+                    },
+                    "width": {
+                        "type": "integer",
+                        "title": "Width"
+                    },
+                    "height": {
+                        "type": "integer",
+                        "title": "Height"
+                    },
+                    "url": {
+                        "type": "string",
+                        "title": "Url",
+                        "description": "Relative to this service; valid until expires_at"
+                    },
+                    "expires_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Expires At"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "content_type",
+                    "name",
+                    "width",
+                    "height",
+                    "url",
+                    "expires_at"
+                ],
+                "title": "AttachmentLink",
+                "description": "An image sent in a conversation, through a short-lived signed link."
+            },
+            "Body_create_ticket_sdk_v1_tickets_post": {
+                "properties": {
+                    "payload": {
+                        "type": "string",
+                        "maxLength": 100000,
+                        "contentMediaType": "application/json",
+                        "contentSchema": {
+                            "$ref": "#/components/schemas/TicketIn"
+                        },
+                        "title": "Payload",
+                        "description": "A `TicketIn`, as JSON"
+                    },
+                    "screenshot": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "contentMediaType": "application/octet-stream"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Screenshot"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "payload"
+                ],
+                "title": "Body_create_ticket_sdk_v1_tickets_post"
+            },
+            "Body_post_attachment_sdk_v1_conversations__conversation_id__attachments_post": {
+                "properties": {
+                    "file": {
+                        "type": "string",
+                        "contentMediaType": "application/octet-stream",
+                        "title": "File",
+                        "description": "A PNG or a JPEG"
+                    },
+                    "text": {
+                        "type": "string",
+                        "maxLength": 5000,
+                        "title": "Text",
+                        "default": ""
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "file"
+                ],
+                "title": "Body_post_attachment_sdk_v1_conversations__conversation_id__attachments_post"
+            },
+            "CallbackIn": {
+                "properties": {
+                    "phone": {
+                        "type": "string",
+                        "maxLength": 32,
+                        "minLength": 8,
+                        "title": "Phone",
+                        "description": "E.164: + and the country code"
+                    },
+                    "note": {
+                        "type": "string",
+                        "maxLength": 2000,
+                        "minLength": 1,
+                        "title": "Note",
+                        "description": "What the call is about"
+                    },
+                    "preferred_at": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Preferred At"
+                    },
+                    "user_id": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 128,
+                                "minLength": 1
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "User Id"
+                    },
+                    "language": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "enum": [
+                                    "en",
+                                    "ar"
+                                ]
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Language"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "phone",
+                    "note"
+                ],
+                "title": "CallbackIn",
+                "description": "Ask the team to call: a number, what it's about, and when suits."
+            },
+            "CallbackOut": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Id"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Created At"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "created_at"
+                ],
+                "title": "CallbackOut"
+            },
+            "CollectionOut": {
+                "properties": {
+                    "name": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Name",
+                        "description": "The collection; null: the articles in none"
+                    },
+                    "count": {
+                        "type": "integer",
+                        "title": "Count"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "name",
+                    "count"
+                ],
+                "title": "CollectionOut"
+            },
+            "ConfigOut": {
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "title": "Name"
+                    },
+                    "team_name": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Team Name"
+                    },
+                    "languages": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Languages"
+                    },
+                    "screenshot_mode": {
+                        "type": "string",
+                        "title": "Screenshot Mode"
+                    },
+                    "assistant": {
+                        "type": "boolean",
+                        "title": "Assistant",
+                        "default": false
+                    },
+                    "sheet_view": {
+                        "additionalProperties": true,
+                        "type": "object",
+                        "title": "Sheet View",
+                        "description": "The sheet drawn from the app's published design (a node.v1 tree, the `sanad.sheet` slot) in the language asked"
+                    },
+                    "design_version": {
+                        "type": "string",
+                        "title": "Design Version",
+                        "description": "The design version `sheet_view` came from: the bundle's `version`; fetch `/sdk/v1/design/bundle` again when it isn't the one held"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "name",
+                    "team_name",
+                    "languages",
+                    "screenshot_mode",
+                    "sheet_view",
+                    "design_version"
+                ],
+                "title": "ConfigOut"
+            },
+            "ConversationDetail": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Id"
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "open",
+                            "closed"
+                        ],
+                        "title": "Status"
+                    },
+                    "origin": {
+                        "type": "string",
+                        "enum": [
+                            "user",
+                            "proactive"
+                        ],
+                        "title": "Origin"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Created At"
+                    },
+                    "last_message": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/sanad_support__sdk__conversations__MessageOut"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "unread": {
+                        "type": "integer",
+                        "title": "Unread",
+                        "description": "The team's messages after the user's read mark",
+                        "default": 0
+                    },
+                    "agent_seen_at": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Agent Seen At",
+                        "description": "The team has read the user's messages up to this time"
+                    },
+                    "messages": {
+                        "items": {
+                            "$ref": "#/components/schemas/sanad_support__sdk__conversations__MessageOut"
+                        },
+                        "type": "array",
+                        "title": "Messages"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "status",
+                    "origin",
+                    "created_at",
+                    "last_message",
+                    "messages"
+                ],
+                "title": "ConversationDetail"
+            },
+            "ConversationOut": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Id"
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "open",
+                            "closed"
+                        ],
+                        "title": "Status"
+                    },
+                    "origin": {
+                        "type": "string",
+                        "enum": [
+                            "user",
+                            "proactive"
+                        ],
+                        "title": "Origin"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Created At"
+                    },
+                    "last_message": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/sanad_support__sdk__conversations__MessageOut"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "unread": {
+                        "type": "integer",
+                        "title": "Unread",
+                        "description": "The team's messages after the user's read mark",
+                        "default": 0
+                    },
+                    "agent_seen_at": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Agent Seen At",
+                        "description": "The team has read the user's messages up to this time"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "status",
+                    "origin",
+                    "created_at",
+                    "last_message"
+                ],
+                "title": "ConversationOut"
+            },
+            "DesignBundleOut": {
+                "properties": {
+                    "version": {
+                        "type": "string",
+                        "title": "Version"
+                    },
+                    "catalog": {
+                        "type": "string",
+                        "title": "Catalog",
+                        "description": "The catalog version the templates use"
+                    },
+                    "tokens": {
+                        "$ref": "#/components/schemas/DesignTokensOut"
+                    },
+                    "components": {
+                        "additionalProperties": {
+                            "$ref": "#/components/schemas/DesignComponentOut"
+                        },
+                        "type": "object",
+                        "title": "Components"
+                    },
+                    "templates": {
+                        "additionalProperties": {
+                            "additionalProperties": true,
+                            "type": "object"
+                        },
+                        "type": "object",
+                        "title": "Templates",
+                        "description": "Each slot's template.v1"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "version",
+                    "catalog",
+                    "tokens",
+                    "components",
+                    "templates"
+                ],
+                "title": "DesignBundleOut",
+                "description": "The app's design (`design/bundle.v1`): its theme, the components' defaults and the\npublished templates. `version` is what `design_version` names."
+            },
+            "DesignComponentOut": {
+                "properties": {
+                    "props": {
+                        "additionalProperties": true,
+                        "type": "object",
+                        "title": "Props"
+                    },
+                    "style": {
+                        "additionalProperties": true,
+                        "type": "object",
+                        "title": "Style"
+                    },
+                    "states": {
+                        "anyOf": [
+                            {
+                                "additionalProperties": {
+                                    "additionalProperties": true,
+                                    "type": "object"
+                                },
+                                "type": "object"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "States"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "props",
+                    "style"
+                ],
+                "title": "DesignComponentOut"
+            },
+            "DesignTokensOut": {
+                "properties": {
+                    "light": {
+                        "additionalProperties": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "number"
+                                }
+                            ]
+                        },
+                        "type": "object",
+                        "title": "Light"
+                    },
+                    "dark": {
+                        "additionalProperties": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "number"
+                                }
+                            ]
+                        },
+                        "type": "object",
+                        "title": "Dark"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "light",
+                    "dark"
+                ],
+                "title": "DesignTokensOut"
+            },
+            "DeviceContext": {
+                "additionalProperties": false,
+                "description": "The allowlist (the same fields as 7A §3). Anything else is refused, not dropped.",
+                "properties": {
+                    "app_version": {
+                        "anyOf": [
+                            {
+                                "maxLength": 32,
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "default": null,
+                        "title": "App Version"
+                    },
+                    "build": {
+                        "anyOf": [
+                            {
+                                "maxLength": 32,
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "default": null,
+                        "title": "Build"
+                    },
+                    "os": {
+                        "anyOf": [
+                            {
+                                "maxLength": 16,
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "default": null,
+                        "description": "android, ios, web, …",
+                        "title": "Os"
+                    },
+                    "os_version": {
+                        "anyOf": [
+                            {
+                                "maxLength": 8,
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "default": null,
+                        "description": "The major version",
+                        "title": "Os Version"
+                    },
+                    "device_class": {
+                        "anyOf": [
+                            {
+                                "enum": [
+                                    "phone",
+                                    "tablet",
+                                    "desktop"
+                                ],
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "default": null,
+                        "title": "Device Class"
+                    },
+                    "language": {
+                        "anyOf": [
+                            {
+                                "enum": [
+                                    "en",
+                                    "ar"
+                                ],
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "default": null,
+                        "title": "Language"
+                    }
+                },
+                "title": "DeviceContext",
+                "type": "object"
+            },
+            "HTTPValidationError": {
+                "properties": {
+                    "detail": {
+                        "items": {
+                            "$ref": "#/components/schemas/ValidationError"
+                        },
+                        "type": "array",
+                        "title": "Detail"
+                    }
+                },
+                "type": "object",
+                "title": "HTTPValidationError"
+            },
+            "HomeOut": {
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "title": "Name"
+                    },
+                    "team_name": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Team Name"
+                    },
+                    "language": {
+                        "type": "string",
+                        "title": "Language",
+                        "description": "The language the greeting is in"
+                    },
+                    "greeting": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Greeting",
+                        "description": "The app's greeting in that language, if it has one"
+                    },
+                    "team_avatars": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Team Avatars",
+                        "description": "The team's faces: https images"
+                    },
+                    "reply_time": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "enum": [
+                                    "minutes",
+                                    "hours",
+                                    "day"
+                                ]
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Reply Time",
+                        "description": "How soon the team usually answers; the SDK says it in its own words"
+                    },
+                    "collections": {
+                        "items": {
+                            "$ref": "#/components/schemas/CollectionOut"
+                        },
+                        "type": "array",
+                        "title": "Collections",
+                        "description": "The help center, by collection"
+                    },
+                    "recent": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/ConversationOut"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "description": "The user's latest conversation"
+                    },
+                    "unread": {
+                        "type": "integer",
+                        "title": "Unread"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "name",
+                    "team_name",
+                    "language",
+                    "greeting",
+                    "team_avatars",
+                    "reply_time",
+                    "collections",
+                    "recent",
+                    "unread"
+                ],
+                "title": "HomeOut"
+            },
+            "MessageIn": {
+                "properties": {
+                    "text": {
+                        "type": "string",
+                        "maxLength": 5000,
+                        "minLength": 1,
+                        "title": "Text"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "text"
+                ],
+                "title": "MessageIn"
+            },
+            "SeenIn": {
+                "properties": {
+                    "message_id": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "uuid"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Message Id",
+                        "description": "The last message the user saw; none: every message so far"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "title": "SeenIn"
+            },
+            "Source": {
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "title": "Title"
+                    },
+                    "url": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Url"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "title",
+                    "url"
+                ],
+                "title": "Source"
+            },
+            "TicketCreatedOut": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Id"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Created At"
+                    },
+                    "screenshot_attached": {
+                        "type": "boolean",
+                        "title": "Screenshot Attached"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "created_at",
+                    "screenshot_attached"
+                ],
+                "title": "TicketCreatedOut"
+            },
+            "TicketIn": {
+                "additionalProperties": false,
+                "description": "The `payload` part of the SDK's multipart upload.",
+                "properties": {
+                    "message": {
+                        "maxLength": 5000,
+                        "minLength": 1,
+                        "title": "Message",
+                        "type": "string"
+                    },
+                    "email": {
+                        "anyOf": [
+                            {
+                                "maxLength": 254,
+                                "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "default": null,
+                        "title": "Email"
+                    },
+                    "category": {
+                        "anyOf": [
+                            {
+                                "maxLength": 64,
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "default": null,
+                        "description": "The topic the host app opened support for (payment_failed, order_issue, …)",
+                        "title": "Category"
+                    },
+                    "attributes": {
+                        "description": "What the host app knew when the user asked for help (an order id, an error code, an amount): at most 20 keys (lowercase a-z, 0-9 and _, a letter first, at most 40), each a string (at most 256), a number or true/false. Shown to the team, never sent to the corpus",
+                        "maxProperties": 20,
+                        "patternProperties": {
+                            "^[a-z][a-z0-9_]{0,39}$": {
+                                "anyOf": [
+                                    {
+                                        "maxLength": 256,
+                                        "type": "string"
+                                    },
+                                    {
+                                        "type": "integer"
+                                    },
+                                    {
+                                        "type": "number"
+                                    },
+                                    {
+                                        "type": "boolean"
+                                    }
+                                ]
+                            }
+                        },
+                        "title": "Attributes",
+                        "type": "object"
+                    },
+                    "conversation": {
+                        "anyOf": [
+                            {
+                                "items": {
+                                    "$ref": "#/components/schemas/Turn"
+                                },
+                                "maxItems": 30,
+                                "type": "array"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "default": null,
+                        "title": "Conversation"
+                    },
+                    "context": {
+                        "$ref": "#/components/schemas/DeviceContext"
+                    },
+                    "user_id": {
+                        "anyOf": [
+                            {
+                                "maxLength": 128,
+                                "minLength": 1,
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "default": null,
+                        "description": "The host's own id for the user, when it identified them (ADR 013)",
+                        "title": "User Id"
+                    }
+                },
+                "required": [
+                    "message"
+                ],
+                "title": "TicketIn",
+                "type": "object"
+            },
+            "Turn": {
+                "additionalProperties": false,
+                "properties": {
+                    "role": {
+                        "enum": [
+                            "user",
+                            "assistant"
+                        ],
+                        "title": "Role",
+                        "type": "string"
+                    },
+                    "text": {
+                        "maxLength": 2000,
+                        "minLength": 1,
+                        "title": "Text",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "role",
+                    "text"
+                ],
+                "title": "Turn",
+                "type": "object"
+            },
+            "UnreadConversation": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Id"
+                    },
+                    "unread": {
+                        "type": "integer",
+                        "title": "Unread"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "unread"
+                ],
+                "title": "UnreadConversation"
+            },
+            "UnreadOut": {
+                "properties": {
+                    "count": {
+                        "type": "integer",
+                        "title": "Count",
+                        "description": "Every unread message across the user's conversations"
+                    },
+                    "conversations": {
+                        "items": {
+                            "$ref": "#/components/schemas/UnreadConversation"
+                        },
+                        "type": "array",
+                        "title": "Conversations",
+                        "description": "The conversations with any unread, newest first"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "count",
+                    "conversations"
+                ],
+                "title": "UnreadOut"
+            },
+            "ValidationError": {
+                "properties": {
+                    "loc": {
+                        "items": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "integer"
+                                }
+                            ]
+                        },
+                        "type": "array",
+                        "title": "Location"
+                    },
+                    "msg": {
+                        "type": "string",
+                        "title": "Message"
+                    },
+                    "type": {
+                        "type": "string",
+                        "title": "Error Type"
+                    },
+                    "input": {
+                        "title": "Input"
+                    },
+                    "ctx": {
+                        "type": "object",
+                        "title": "Context"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "loc",
+                    "msg",
+                    "type"
+                ],
+                "title": "ValidationError"
+            },
+            "sanad_support__sdk__conversations__MessageOut": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Id"
+                    },
+                    "author": {
+                        "type": "string",
+                        "enum": [
+                            "user",
+                            "agent",
+                            "ai",
+                            "system"
+                        ],
+                        "title": "Author"
+                    },
+                    "text": {
+                        "type": "string",
+                        "title": "Text"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Created At"
+                    },
+                    "attachments": {
+                        "items": {
+                            "$ref": "#/components/schemas/AttachmentLink"
+                        },
+                        "type": "array",
+                        "title": "Attachments",
+                        "description": "Images sent with it, through short-lived links"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "author",
+                    "text",
+                    "created_at"
+                ],
+                "title": "MessageOut"
+            }
+        }
+    }
+}

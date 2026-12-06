@@ -1,0 +1,153 @@
+{
+  "data": {
+    "body": "Order before Thursday.",
+    "cta_label": "Shop now",
+    "cta_url": "https://example.com/sale",
+    "dir": "ltr",
+    "media_kind": "image",
+    "media_url": "https://example.com/splash.png",
+    "message_id": "m-1",
+    "test": false,
+    "title": "New this week"
+  },
+  "lang": "en",
+  "slot": "nida.splash",
+  "view": {
+    "children": [
+      {
+        "children": [
+          {
+            "id": "media_image",
+            "props": {
+              "expandable": false,
+              "fit": "crop",
+              "url": "https://example.com/splash.png"
+            },
+            "style": {
+              "aspect_ratio": 0.5,
+              "max_width": "fill",
+              "radius": 0,
+              "width": "fill"
+            },
+            "type": "image"
+          }
+        ],
+        "id": "media",
+        "style": {
+          "gap": 0
+        },
+        "type": "column"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "id": "title",
+                "props": {
+                  "text": "New this week",
+                  "variant": "title"
+                },
+                "style": {
+                  "font_size": 28,
+                  "font_weight": "{font.weight.bold}",
+                  "foreground": "{component.message.on_media}",
+                  "line_height": "{font.line_height.heading}"
+                },
+                "type": "text"
+              },
+              {
+                "id": "body",
+                "props": {
+                  "text": "Order before Thursday.",
+                  "variant": "body"
+                },
+                "style": {
+                  "foreground": "{component.message.on_media}",
+                  "opacity": 0.9
+                },
+                "type": "text"
+              },
+              {
+                "children": [
+                  {
+                    "action": {
+                      "kind": "dismiss"
+                    },
+                    "id": "dismiss",
+                    "props": {
+                      "label": "Skip",
+                      "variant": "ghost"
+                    },
+                    "style": {
+                      "background": "{component.message.scrim}",
+                      "foreground": "{component.message.on_media}",
+                      "radius": "{radius.pill}"
+                    },
+                    "type": "button"
+                  },
+                  {
+                    "action": {
+                      "kind": "link",
+                      "url": "https://example.com/sale"
+                    },
+                    "id": "cta",
+                    "props": {
+                      "label": "Shop now",
+                      "variant": "primary"
+                    },
+                    "states": {
+                      "hover": {
+                        "background": "{component.button.primary.hover_background}"
+                      }
+                    },
+                    "style": {
+                      "background": "{component.button.primary.background}",
+                      "border_color": "{component.button.primary.border}",
+                      "foreground": "{component.button.primary.foreground}"
+                    },
+                    "type": "button"
+                  }
+                ],
+                "id": "actions",
+                "props": {
+                  "wrap": true
+                },
+                "style": {
+                  "align": "center",
+                  "gap": 8,
+                  "justify": "between"
+                },
+                "type": "row"
+              }
+            ],
+            "id": "content",
+            "style": {
+              "background": "{component.message.scrim}",
+              "foreground": "{component.message.on_media}",
+              "gap": 10,
+              "padding": [
+                24,
+                24,
+                32,
+                24
+              ]
+            },
+            "type": "column"
+          }
+        ],
+        "id": "over",
+        "style": {
+          "gap": 0,
+          "justify": "end"
+        },
+        "type": "column"
+      }
+    ],
+    "id": "splash",
+    "style": {
+      "background": "{base.color.black}"
+    },
+    "type": "stack"
+  }
+}

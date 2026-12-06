@@ -1,0 +1,129 @@
+{
+  "data": {
+    "body": "Order before Thursday and it arrives by the weekend.",
+    "cta_label": "See more",
+    "cta_url": "https://example.com/offer",
+    "dir": "ltr",
+    "image_url": "https://example.com/offer.png",
+    "test": false,
+    "title": "New this week"
+  },
+  "lang": "en",
+  "slot": "nida.popup",
+  "view": {
+    "children": [
+      {
+        "id": "image",
+        "props": {
+          "expandable": false,
+          "fit": "crop",
+          "url": "https://example.com/offer.png"
+        },
+        "style": {
+          "aspect_ratio": 1.7778,
+          "max_width": "fill",
+          "radius": 0,
+          "width": "fill"
+        },
+        "type": "image"
+      },
+      {
+        "children": [
+          {
+            "id": "title",
+            "props": {
+              "text": "New this week",
+              "variant": "title"
+            },
+            "style": {
+              "font_size": 22,
+              "font_weight": "{font.weight.bold}",
+              "line_height": "{font.line_height.heading}"
+            },
+            "type": "text"
+          },
+          {
+            "id": "body",
+            "props": {
+              "text": "Order before Thursday and it arrives by the weekend.",
+              "variant": "body"
+            },
+            "style": {
+              "foreground": "{color.muted}"
+            },
+            "type": "text"
+          },
+          {
+            "children": [
+              {
+                "action": {
+                  "kind": "link",
+                  "url": "https://example.com/offer"
+                },
+                "id": "cta",
+                "props": {
+                  "label": "See more",
+                  "variant": "primary"
+                },
+                "states": {
+                  "hover": {
+                    "background": "{component.button.primary.hover_background}"
+                  }
+                },
+                "style": {
+                  "background": "{component.button.primary.background}",
+                  "border_color": "{component.button.primary.border}",
+                  "foreground": "{component.button.primary.foreground}",
+                  "width": "fill"
+                },
+                "type": "button"
+              },
+              {
+                "action": {
+                  "kind": "dismiss"
+                },
+                "id": "dismiss",
+                "props": {
+                  "label": "Close",
+                  "variant": "ghost"
+                },
+                "style": {
+                  "width": "fill"
+                },
+                "type": "button"
+              }
+            ],
+            "id": "actions",
+            "style": {
+              "align": "stretch",
+              "gap": 6,
+              "padding": [
+                8,
+                0,
+                0,
+                0
+              ]
+            },
+            "type": "column"
+          }
+        ],
+        "id": "content",
+        "style": {
+          "gap": 8,
+          "padding": [
+            20,
+            22,
+            18,
+            22
+          ]
+        },
+        "type": "column"
+      }
+    ],
+    "id": "popup",
+    "style": {
+      "gap": 0
+    },
+    "type": "column"
+  }
+}

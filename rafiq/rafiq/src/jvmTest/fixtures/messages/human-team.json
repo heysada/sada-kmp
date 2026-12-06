@@ -1,0 +1,30 @@
+{
+  "id": "2c5ea4c0-4067-11e9-8bad-9b1deb4d3b7d",
+  "chat_id": "6fa459ea-ee8a-3ca4-894e-db77e160355e",
+  "author": {
+    "type": "human",
+    "id": "u-1",
+    "name": "Sara"
+  },
+  "audience": "team",
+  "mentions": [
+    {
+      "kind": "person",
+      "id": "u-2"
+    },
+    {
+      "kind": "ai"
+    }
+  ],
+  "parts": [
+    {
+      "id": "t1",
+      "type": "text",
+      "markdown": "Send it to @Layla"
+    }
+  ],
+  "reply_to": "1b4e28ba-2fa1-11d2-883f-0016d3cca427",
+  "edited_at": "2026-10-12T09:31:00Z",
+  "regenerated_from": null,
+  "created_at": "2026-10-12T09:30:00Z"
+}

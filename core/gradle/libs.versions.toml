@@ -1,0 +1,31 @@
+# The set sdk/rafiq/kmp and apps/org-app build with, so a product SDK and the app embed the core
+# without a second Kotlin. The core keeps its dependencies few: a host inherits every one.
+[versions]
+agp           = "9.3.1"
+kotlin        = "2.4.20"
+coroutines    = "1.11.0"
+serialization = "1.11.0"
+ktor          = "3.6.0"
+# Touchlab's SKIE: Swift-friendly headers (async functions, exhaustive sealed classes). 0.10.15 is
+# the release whose changelog adds Kotlin 2.4.20.
+skie          = "0.10.15"
+spotless      = "8.10.3"
+ktlint        = "1.8.0"
+detekt        = "2.0.0-alpha.6"
+
+[libraries]
+kotlinx-coroutines-core    = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "coroutines" }
+kotlinx-coroutines-test    = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutines" }
+kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "serialization" }
+ktor-client-core           = { group = "io.ktor", name = "ktor-client-core", version.ref = "ktor" }
+ktor-client-okhttp         = { group = "io.ktor", name = "ktor-client-okhttp", version.ref = "ktor" }
+ktor-client-darwin         = { group = "io.ktor", name = "ktor-client-darwin", version.ref = "ktor" }
+ktor-client-mock           = { group = "io.ktor", name = "ktor-client-mock", version.ref = "ktor" }
+
+[plugins]
+android-kmp-library  = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+skie                 = { id = "co.touchlab.skie", version.ref = "skie" }
+spotless             = { id = "com.diffplug.spotless", version.ref = "spotless" }
+detekt               = { id = "dev.detekt", version.ref = "detekt" }

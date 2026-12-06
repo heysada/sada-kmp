@@ -1,0 +1,74 @@
+{
+  "data": {
+    "options": [
+      {
+        "index": 1,
+        "label": "Track an order"
+      },
+      {
+        "index": 2,
+        "label": "Change an address"
+      },
+      {
+        "index": 3,
+        "label": "Something else"
+      }
+    ]
+  },
+  "lang": "en",
+  "slot": "flow.options",
+  "view": {
+    "children": [
+      {
+        "action": {
+          "kind": "answer",
+          "value": 1
+        },
+        "id": "option.0",
+        "props": {
+          "label": "Track an order",
+          "variant": "secondary"
+        },
+        "type": "button"
+      },
+      {
+        "action": {
+          "kind": "answer",
+          "value": 2
+        },
+        "id": "option.1",
+        "props": {
+          "label": "Change an address",
+          "variant": "secondary"
+        },
+        "type": "button"
+      },
+      {
+        "action": {
+          "kind": "answer",
+          "value": 3
+        },
+        "id": "option.2",
+        "props": {
+          "label": "Something else",
+          "variant": "secondary"
+        },
+        "type": "button"
+      }
+    ],
+    "id": "options",
+    "props": {
+      "wrap": true
+    },
+    "style": {
+      "gap": 8,
+      "padding": [
+        8,
+        0,
+        8,
+        0
+      ]
+    },
+    "type": "row"
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "data": {
+    "body": "Order before Thursday.",
+    "dir": "ltr",
+    "message_id": "m-1",
+    "mode": "wheel",
+    "odds": [
+      {
+        "chance": "20%",
+        "label": "10% off"
+      },
+      {
+        "chance": "30%",
+        "label": "Free delivery"
+      },
+      {
+        "chance": "50%",
+        "label": "Next time"
+      }
+    ],
+    "segments": [
+      {
+        "id": "p10",
+        "label": "10% off"
+      },
+      {
+        "id": "ship",
+        "label": "Free delivery"
+      },
+      {
+        "id": "lose",
+        "label": "Next time"
+      }
+    ],
+    "test": false,
+    "title": "New this week"
+  },
+  "lang": "ar",
+  "slot": "nida.draw",
+  "view": {
+    "children": [
+      {
+        "id": "title",
+        "props": {
+          "text": "New this week",
+          "variant": "title"
+        },
+        "style": {
+          "font_size": 20,
+          "font_weight": "{font.weight.bold}",
+          "text_align": "center"
+        },
+        "type": "text"
+      },
+      {
+        "id": "body",
+        "props": {
+          "text": "Order before Thursday.",
+          "variant": "body"
+        },
+        "style": {
+          "foreground": "{color.muted}",
+          "text_align": "center"
+        },
+        "type": "text"
+      },
+      {
+        "action": {
+          "kind": "answer",
+          "value": "play"
+        },
+        "id": "wheel",
+        "props": {
+          "segments": [
+            {
+              "id": "p10",
+              "label": "10% off"
+            },
+            {
+              "id": "ship",
+              "label": "Free delivery"
+            },
+            {
+              "id": "lose",
+              "label": "Next time"
+            }
+          ],
+          "spin_ms": 4000
+        },
+        "style": {
+          "max_width": "fill",
+          "width": 280
+        },
+        "type": "wheel"
+      },
+      {
+        "children": [
+          {
+            "id": "odds_title",
+            "props": {
+              "text": "الاحتمالات",
+              "variant": "caption"
+            },
+            "type": "text"
+          },
+          {
+            "children": [
+              {
+                "id": "chance_label.0",
+                "props": {
+                  "text": "10% off",
+                  "variant": "caption"
+                },
+                "type": "text"
+              },
+              {
+                "id": "chance_value.0",
+                "props": {
+                  "text": "20%",
+                  "variant": "caption"
+                },
+                "type": "text"
+              }
+            ],
+            "id": "chance.0",
+            "style": {
+              "gap": 8,
+              "justify": "between"
+            },
+            "type": "row"
+          },
+          {
+            "children": [
+              {
+                "id": "chance_label.1",
+                "props": {
+                  "text": "Free delivery",
+                  "variant": "caption"
+                },
+                "type": "text"
+              },
+              {
+                "id": "chance_value.1",
+                "props": {
+                  "text": "30%",
+                  "variant": "caption"
+                },
+                "type": "text"
+              }
+            ],
+            "id": "chance.1",
+            "style": {
+              "gap": 8,
+              "justify": "between"
+            },
+            "type": "row"
+          },
+          {
+            "children": [
+              {
+                "id": "chance_label.2",
+                "props": {
+                  "text": "Next time",
+                  "variant": "caption"
+                },
+                "type": "text"
+              },
+              {
+                "id": "chance_value.2",
+                "props": {
+                  "text": "50%",
+                  "variant": "caption"
+                },
+                "type": "text"
+              }
+            ],
+            "id": "chance.2",
+            "style": {
+              "gap": 8,
+              "justify": "between"
+            },
+            "type": "row"
+          }
+        ],
+        "id": "odds",
+        "style": {
+          "gap": 2,
+          "padding": 0,
+          "width": "fill"
+        },
+        "type": "column"
+      },
+      {
+        "children": [
+          {
+            "action": {
+              "kind": "dismiss"
+            },
+            "id": "dismiss",
+            "props": {
+              "label": "إغلاق",
+              "variant": "ghost"
+            },
+            "type": "button"
+          },
+          {
+            "action": {
+              "kind": "answer",
+              "value": "play"
+            },
+            "id": "play",
+            "props": {
+              "label": "جرّب حظك",
+              "variant": "primary"
+            },
+            "style": {
+              "background": "{component.button.primary.background}",
+              "border_color": "{component.button.primary.border}",
+              "foreground": "{component.button.primary.foreground}"
+            },
+            "type": "button"
+          }
+        ],
+        "id": "actions",
+        "props": {
+          "wrap": true
+        },
+        "style": {
+          "gap": 8,
+          "justify": "end",
+          "width": "fill"
+        },
+        "type": "row"
+      }
+    ],
+    "id": "draw",
+    "style": {
+      "align": "center",
+      "gap": 10,
+      "padding": 20
+    },
+    "type": "column"
+  }
+}

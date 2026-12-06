@@ -1,0 +1,310 @@
+{
+  "data": {
+    "actionable": true,
+    "args_hash": "ab12",
+    "call_id": "c1",
+    "can_edit": true,
+    "items": [
+      {
+        "kind": "title",
+        "text": "Schedule a post"
+      },
+      {
+        "card": {
+          "image": {
+            "alt": "The post",
+            "url": "https://example.com/render.png"
+          },
+          "name": "Main channel",
+          "text": "Our new branch opens on Sunday."
+        },
+        "kind": "card"
+      },
+      {
+        "kind": "pairs",
+        "pairs": [
+          {
+            "label": "When",
+            "value": "2026-10-20 09:00"
+          },
+          {
+            "label": "Repeat",
+            "value": "No"
+          }
+        ]
+      },
+      {
+        "kind": "caption",
+        "text": "Topics"
+      },
+      {
+        "kind": "text",
+        "text": "• Opening hours\n• Directions\n• What we offer"
+      }
+    ],
+    "tool": "posts.schedule"
+  },
+  "lang": "en",
+  "slot": "rafiq.preview",
+  "view": {
+    "children": [
+      {
+        "children": [],
+        "id": "accent",
+        "style": {
+          "background": "{component.preview.accent}",
+          "radius": [
+            "{component.card.radius}",
+            0,
+            0,
+            "{component.card.radius}"
+          ],
+          "width": "{component.preview.accent_width}"
+        },
+        "type": "column"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "id": "title.0",
+                    "props": {
+                      "text": "Schedule a post",
+                      "variant": "title"
+                    },
+                    "type": "text"
+                  }
+                ],
+                "id": "piece.0",
+                "style": {
+                  "gap": 0
+                },
+                "type": "column"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "id": "card_image.1",
+                        "props": {
+                          "alt": "Main channel",
+                          "fit": "crop",
+                          "height": 96,
+                          "url": "https://example.com/render.png",
+                          "width": 96
+                        },
+                        "type": "image"
+                      },
+                      {
+                        "children": [
+                          {
+                            "id": "card_name.1",
+                            "props": {
+                              "text": "Main channel",
+                              "variant": "subtitle"
+                            },
+                            "type": "text"
+                          },
+                          {
+                            "id": "card_text.1",
+                            "props": {
+                              "text": "Our new branch opens on Sunday.",
+                              "variant": "body"
+                            },
+                            "type": "text"
+                          }
+                        ],
+                        "id": "card_words.1",
+                        "style": {
+                          "gap": 4
+                        },
+                        "type": "column"
+                      }
+                    ],
+                    "id": "card.1",
+                    "props": {
+                      "wrap": false
+                    },
+                    "style": {
+                      "align": "start",
+                      "gap": 12
+                    },
+                    "type": "row"
+                  }
+                ],
+                "id": "piece.1",
+                "style": {
+                  "gap": 0
+                },
+                "type": "column"
+              },
+              {
+                "children": [
+                  {
+                    "id": "pairs.2",
+                    "props": {
+                      "items": [
+                        {
+                          "label": "When",
+                          "value": "2026-10-20 09:00"
+                        },
+                        {
+                          "label": "Repeat",
+                          "value": "No"
+                        }
+                      ]
+                    },
+                    "type": "kv"
+                  }
+                ],
+                "id": "piece.2",
+                "style": {
+                  "gap": 0
+                },
+                "type": "column"
+              },
+              {
+                "children": [
+                  {
+                    "id": "caption.3",
+                    "props": {
+                      "text": "Topics",
+                      "variant": "caption"
+                    },
+                    "type": "text"
+                  }
+                ],
+                "id": "piece.3",
+                "style": {
+                  "gap": 0
+                },
+                "type": "column"
+              },
+              {
+                "children": [
+                  {
+                    "id": "text.4",
+                    "props": {
+                      "text": "• Opening hours\n• Directions\n• What we offer",
+                      "variant": "body"
+                    },
+                    "type": "text"
+                  }
+                ],
+                "id": "piece.4",
+                "style": {
+                  "gap": 0
+                },
+                "type": "column"
+              }
+            ],
+            "id": "body",
+            "style": {
+              "gap": 12
+            },
+            "type": "column"
+          },
+          {
+            "children": [
+              {
+                "action": {
+                  "kind": "answer",
+                  "value": "confirm"
+                },
+                "id": "confirm",
+                "props": {
+                  "label": "Confirm",
+                  "variant": "primary"
+                },
+                "states": {
+                  "hover": {
+                    "background": "{component.button.primary.hover_background}"
+                  }
+                },
+                "style": {
+                  "background": "{component.button.primary.background}",
+                  "border_color": "{component.button.primary.border}",
+                  "foreground": "{component.button.primary.foreground}"
+                },
+                "type": "button"
+              },
+              {
+                "action": {
+                  "kind": "answer",
+                  "value": "edit"
+                },
+                "id": "edit",
+                "props": {
+                  "label": "Edit",
+                  "variant": "secondary"
+                },
+                "type": "button"
+              },
+              {
+                "action": {
+                  "kind": "answer",
+                  "value": "refuse"
+                },
+                "id": "refuse",
+                "props": {
+                  "label": "Refuse",
+                  "variant": "danger"
+                },
+                "states": {
+                  "hover": {
+                    "background": "{component.button.danger.hover_background}"
+                  }
+                },
+                "style": {
+                  "background": "{component.button.danger.background}",
+                  "border_color": "{component.button.danger.border}",
+                  "foreground": "{component.button.danger.foreground}"
+                },
+                "type": "button"
+              }
+            ],
+            "id": "actions",
+            "props": {
+              "wrap": true
+            },
+            "style": {
+              "gap": 8
+            },
+            "type": "row"
+          }
+        ],
+        "id": "frame",
+        "style": {
+          "border_width": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "gap": 12,
+          "radius": [
+            0,
+            "{component.card.radius}",
+            "{component.card.radius}",
+            0
+          ],
+          "width": "fill"
+        },
+        "type": "card"
+      }
+    ],
+    "id": "preview",
+    "props": {
+      "wrap": false
+    },
+    "style": {
+      "align": "stretch",
+      "gap": 0
+    },
+    "type": "row"
+  }
+}

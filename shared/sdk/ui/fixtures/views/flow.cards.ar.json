@@ -1,0 +1,230 @@
+{
+  "data": {
+    "options": [
+      {
+        "card": {
+          "image_url": "https://example.com/small.png",
+          "price": "5.00",
+          "subtitle": "Up to 2 kg",
+          "title": "Small box"
+        },
+        "index": 1,
+        "label": "Small"
+      },
+      {
+        "card": {
+          "price": "12.00",
+          "subtitle": "Up to 10 kg",
+          "title": "Large box"
+        },
+        "index": 2,
+        "label": "Large"
+      }
+    ]
+  },
+  "lang": "ar",
+  "slot": "flow.cards",
+  "view": {
+    "children": [
+      {
+        "children": [
+          {
+            "id": "image.0",
+            "props": {
+              "alt": "Small box",
+              "expandable": false,
+              "fit": "crop",
+              "height": 100,
+              "url": "https://example.com/small.png"
+            },
+            "style": {
+              "max_width": "fill",
+              "radius": 0,
+              "width": "fill"
+            },
+            "type": "image"
+          },
+          {
+            "children": [
+              {
+                "id": "title.0",
+                "props": {
+                  "text": "Small box",
+                  "variant": "subtitle"
+                },
+                "style": {
+                  "max_lines": 2
+                },
+                "type": "text"
+              },
+              {
+                "id": "subtitle.0",
+                "props": {
+                  "text": "Up to 2 kg",
+                  "variant": "caption"
+                },
+                "style": {
+                  "max_lines": 2
+                },
+                "type": "text"
+              },
+              {
+                "id": "price.0",
+                "props": {
+                  "text": "5.00",
+                  "variant": "body"
+                },
+                "style": {
+                  "font_weight": 600
+                },
+                "type": "text"
+              }
+            ],
+            "id": "words.0",
+            "style": {
+              "gap": 2,
+              "padding": 8
+            },
+            "type": "column"
+          },
+          {
+            "id": "grow.0",
+            "props": {
+              "grow": true
+            },
+            "type": "spacer"
+          },
+          {
+            "children": [
+              {
+                "action": {
+                  "kind": "answer",
+                  "value": 1
+                },
+                "id": "choose.0",
+                "props": {
+                  "label": "اختيار",
+                  "variant": "secondary"
+                },
+                "type": "button"
+              }
+            ],
+            "id": "choose_row.0",
+            "style": {
+              "padding": [
+                0,
+                8,
+                8,
+                8
+              ]
+            },
+            "type": "column"
+          }
+        ],
+        "id": "card.0",
+        "style": {
+          "gap": 0,
+          "padding": 0,
+          "width": 180
+        },
+        "type": "card"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "id": "title.1",
+                "props": {
+                  "text": "Large box",
+                  "variant": "subtitle"
+                },
+                "style": {
+                  "max_lines": 2
+                },
+                "type": "text"
+              },
+              {
+                "id": "subtitle.1",
+                "props": {
+                  "text": "Up to 10 kg",
+                  "variant": "caption"
+                },
+                "style": {
+                  "max_lines": 2
+                },
+                "type": "text"
+              },
+              {
+                "id": "price.1",
+                "props": {
+                  "text": "12.00",
+                  "variant": "body"
+                },
+                "style": {
+                  "font_weight": 600
+                },
+                "type": "text"
+              }
+            ],
+            "id": "words.1",
+            "style": {
+              "gap": 2,
+              "padding": 8
+            },
+            "type": "column"
+          },
+          {
+            "id": "grow.1",
+            "props": {
+              "grow": true
+            },
+            "type": "spacer"
+          },
+          {
+            "children": [
+              {
+                "action": {
+                  "kind": "answer",
+                  "value": 2
+                },
+                "id": "choose.1",
+                "props": {
+                  "label": "اختيار",
+                  "variant": "secondary"
+                },
+                "type": "button"
+              }
+            ],
+            "id": "choose_row.1",
+            "style": {
+              "padding": [
+                0,
+                8,
+                8,
+                8
+              ]
+            },
+            "type": "column"
+          }
+        ],
+        "id": "card.1",
+        "style": {
+          "gap": 0,
+          "padding": 0,
+          "width": 180
+        },
+        "type": "card"
+      }
+    ],
+    "id": "cards",
+    "props": {
+      "wrap": false
+    },
+    "style": {
+      "align": "stretch",
+      "gap": 8
+    },
+    "type": "row"
+  }
+}

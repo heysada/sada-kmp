@@ -1,0 +1,19 @@
+{
+  "data": {
+    "status": "running",
+    "title": "Reading the schedule"
+  },
+  "lang": "en",
+  "slot": "rafiq.step",
+  "view": {
+    "id": "step",
+    "props": {
+      "status": "running",
+      "title": "Reading the schedule"
+    },
+    "style": {
+      "text_decoration": "none"
+    },
+    "type": "step"
+  }
+}

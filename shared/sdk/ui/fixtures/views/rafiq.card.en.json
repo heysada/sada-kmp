@@ -1,0 +1,247 @@
+{
+  "data": {
+    "body": "Half price on every plan until the first of November.",
+    "buttons": [
+      {
+        "action": "approve",
+        "label": "Approve",
+        "tone": "primary"
+      },
+      {
+        "action": "edit",
+        "label": "Edit",
+        "tone": "secondary"
+      }
+    ],
+    "fields": [
+      {
+        "label": "Status",
+        "value": "Live"
+      },
+      {
+        "label": "Ends",
+        "value": "2026-11-01 00:00"
+      }
+    ],
+    "image": {
+      "alt": "Spring offer",
+      "url": "https://example.com/offer.png"
+    },
+    "notes": [
+      "Updated a minute ago"
+    ],
+    "sections": [
+      {
+        "body": "Half price on every plan.",
+        "pending": "Image on its way",
+        "title": "Facebook"
+      }
+    ],
+    "subtitle": "Post · Instagram",
+    "title": "Spring offer"
+  },
+  "lang": "en",
+  "slot": "rafiq.card",
+  "view": {
+    "children": [
+      {
+        "children": [
+          {
+            "id": "image",
+            "props": {
+              "alt": "Spring offer",
+              "url": "https://example.com/offer.png"
+            },
+            "type": "image"
+          },
+          {
+            "id": "title",
+            "props": {
+              "text": "Spring offer",
+              "variant": "title"
+            },
+            "type": "text"
+          },
+          {
+            "id": "subtitle",
+            "props": {
+              "text": "Post · Instagram",
+              "variant": "caption"
+            },
+            "type": "text"
+          },
+          {
+            "id": "fields",
+            "props": {
+              "items": [
+                {
+                  "label": "Status",
+                  "value": "Live"
+                },
+                {
+                  "label": "Ends",
+                  "value": "2026-11-01 00:00"
+                }
+              ]
+            },
+            "type": "kv"
+          },
+          {
+            "id": "body_text",
+            "props": {
+              "text": "Half price on every plan until the first of November.",
+              "variant": "body"
+            },
+            "type": "text"
+          },
+          {
+            "id": "note.0",
+            "props": {
+              "text": "Updated a minute ago",
+              "variant": "caption"
+            },
+            "type": "text"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "id": "section_image_spinner.0",
+                    "type": "spinner"
+                  },
+                  {
+                    "id": "section_image_pending.0",
+                    "props": {
+                      "text": "Image on its way",
+                      "variant": "caption"
+                    },
+                    "type": "text"
+                  }
+                ],
+                "id": "section_image_box.0",
+                "style": {
+                  "align": "center",
+                  "gap": 6,
+                  "justify": "center",
+                  "min_height": 96,
+                  "width": 96
+                },
+                "type": "column"
+              },
+              {
+                "children": [
+                  {
+                    "id": "section_title.0",
+                    "props": {
+                      "text": "Facebook",
+                      "variant": "subtitle"
+                    },
+                    "type": "text"
+                  },
+                  {
+                    "id": "section_body_text.0",
+                    "props": {
+                      "text": "Half price on every plan.",
+                      "variant": "body"
+                    },
+                    "type": "text"
+                  }
+                ],
+                "id": "section_words.0",
+                "style": {
+                  "gap": 4
+                },
+                "type": "column"
+              }
+            ],
+            "id": "section.0",
+            "props": {
+              "wrap": false
+            },
+            "style": {
+              "align": "start",
+              "gap": 12
+            },
+            "type": "row"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "action": {
+                      "kind": "answer",
+                      "value": "approve"
+                    },
+                    "id": "button_primary.0",
+                    "props": {
+                      "label": "Approve",
+                      "variant": "primary"
+                    },
+                    "states": {
+                      "hover": {
+                        "background": "{component.button.primary.hover_background}"
+                      }
+                    },
+                    "style": {
+                      "background": "{component.button.primary.background}",
+                      "border_color": "{component.button.primary.border}",
+                      "foreground": "{component.button.primary.foreground}"
+                    },
+                    "type": "button"
+                  }
+                ],
+                "id": "button.0",
+                "type": "row"
+              },
+              {
+                "children": [
+                  {
+                    "action": {
+                      "kind": "answer",
+                      "value": "edit"
+                    },
+                    "id": "button_secondary.1",
+                    "props": {
+                      "label": "Edit",
+                      "variant": "secondary"
+                    },
+                    "states": {
+                      "hover": {
+                        "background": "{component.button.secondary.hover_background}"
+                      }
+                    },
+                    "style": {
+                      "background": "{component.button.secondary.background}",
+                      "border_color": "{component.button.secondary.border}",
+                      "foreground": "{component.button.secondary.foreground}"
+                    },
+                    "type": "button"
+                  }
+                ],
+                "id": "button.1",
+                "type": "row"
+              }
+            ],
+            "id": "buttons",
+            "props": {
+              "wrap": true
+            },
+            "style": {
+              "gap": 8
+            },
+            "type": "row"
+          }
+        ],
+        "id": "body",
+        "style": {
+          "gap": 8
+        },
+        "type": "column"
+      }
+    ],
+    "id": "record",
+    "type": "card"
+  }
+}

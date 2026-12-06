@@ -1,0 +1,23 @@
+{
+  "data": {
+    "markdown": "Your post is **scheduled** for Sunday at 9:00.\n\n- One channel\n- No repeat"
+  },
+  "lang": "ar",
+  "slot": "rafiq.text",
+  "view": {
+    "children": [
+      {
+        "id": "words",
+        "props": {
+          "markdown": "Your post is **scheduled** for Sunday at 9:00.\n\n- One channel\n- No repeat"
+        },
+        "type": "markdown"
+      }
+    ],
+    "id": "answer",
+    "style": {
+      "gap": "{component.bubble.assistant.gap}"
+    },
+    "type": "column"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "data": {
+    "body": "Order before Thursday and it arrives by the weekend.",
+    "cta_label": "See more",
+    "cta_url": "https://example.com/offer",
+    "dir": "ltr",
+    "image_url": "https://example.com/offer.png",
+    "read": false,
+    "test": false,
+    "title": "New this week"
+  },
+  "lang": "en",
+  "slot": "nida.inbox_card",
+  "view": {
+    "children": [
+      {
+        "id": "image",
+        "props": {
+          "expandable": false,
+          "fit": "crop",
+          "height": 48,
+          "url": "https://example.com/offer.png",
+          "width": 48
+        },
+        "style": {
+          "radius": "{radius.base}"
+        },
+        "type": "image"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "id": "unread",
+                "props": {
+                  "label": "New",
+                  "tone": "primary"
+                },
+                "type": "badge"
+              }
+            ],
+            "id": "marks",
+            "props": {
+              "wrap": false
+            },
+            "style": {
+              "gap": 6
+            },
+            "type": "row"
+          },
+          {
+            "id": "title",
+            "props": {
+              "text": "New this week",
+              "variant": "subtitle"
+            },
+            "style": {
+              "font_weight": "{font.weight.bold}"
+            },
+            "type": "text"
+          },
+          {
+            "id": "body",
+            "props": {
+              "text": "Order before Thursday and it arrives by the weekend.",
+              "variant": "body"
+            },
+            "style": {
+              "foreground": "{color.muted}"
+            },
+            "type": "text"
+          },
+          {
+            "action": {
+              "kind": "link",
+              "url": "https://example.com/offer"
+            },
+            "id": "cta",
+            "props": {
+              "label": "See more",
+              "variant": "ghost"
+            },
+            "type": "button"
+          }
+        ],
+        "id": "words",
+        "style": {
+          "align": "start",
+          "gap": 2,
+          "width": "fill"
+        },
+        "type": "column"
+      },
+      {
+        "action": {
+          "kind": "dismiss"
+        },
+        "id": "delete",
+        "props": {
+          "icon": "close",
+          "label": "Delete",
+          "size": "small",
+          "variant": "ghost"
+        },
+        "type": "button"
+      }
+    ],
+    "id": "inbox_card",
+    "props": {
+      "wrap": false
+    },
+    "style": {
+      "align": "center",
+      "gap": 12,
+      "padding": [
+        12,
+        16,
+        12,
+        16
+      ]
+    },
+    "type": "row"
+  }
+}

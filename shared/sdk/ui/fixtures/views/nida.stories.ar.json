@@ -1,0 +1,352 @@
+{
+  "data": {
+    "body": "Order before Thursday.",
+    "dir": "ltr",
+    "message_id": "m-1",
+    "pages": [
+      {
+        "image_url": "https://example.com/s1.png",
+        "ring_image_url": "https://example.com/s1.png",
+        "ring_label": "Sale",
+        "title": "Up to 50% off"
+      },
+      {
+        "cta_label": "Shop",
+        "cta_url": "https://example.com/s",
+        "image_url": "https://example.com/s2.png",
+        "ring_image_url": "https://example.com/s1.png",
+        "ring_label": "Sale",
+        "title": "Free delivery"
+      }
+    ],
+    "ring_label": "Sale",
+    "test": false,
+    "title": "New this week"
+  },
+  "lang": "ar",
+  "slot": "nida.stories",
+  "view": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "id": "page_image.0",
+                    "props": {
+                      "expandable": false,
+                      "fit": "crop",
+                      "url": "https://example.com/s1.png"
+                    },
+                    "style": {
+                      "aspect_ratio": 0.5625,
+                      "max_width": "fill",
+                      "radius": 0,
+                      "width": "fill"
+                    },
+                    "type": "image"
+                  }
+                ],
+                "id": "page_media.0",
+                "style": {
+                  "gap": 0
+                },
+                "type": "column"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "id": "ring_image.0",
+                        "props": {
+                          "expandable": false,
+                          "fit": "crop",
+                          "url": "https://example.com/s1.png"
+                        },
+                        "style": {
+                          "border_color": "{component.message.on_media}",
+                          "border_width": 1,
+                          "height": 32,
+                          "radius": "{radius.pill}",
+                          "width": 32
+                        },
+                        "type": "image"
+                      },
+                      {
+                        "id": "ring_label.0",
+                        "props": {
+                          "text": "Sale",
+                          "variant": "caption"
+                        },
+                        "style": {
+                          "font_size": 14,
+                          "font_weight": "{font.weight.bold}",
+                          "foreground": "{component.message.on_media}",
+                          "max_lines": 1,
+                          "width": "fill"
+                        },
+                        "type": "text"
+                      },
+                      {
+                        "action": {
+                          "kind": "dismiss"
+                        },
+                        "id": "dismiss.0",
+                        "props": {
+                          "icon": "close",
+                          "icon_only": true,
+                          "label": "إغلاق",
+                          "size": "small",
+                          "variant": "ghost"
+                        },
+                        "style": {
+                          "foreground": "{component.message.on_media}",
+                          "height": 40,
+                          "width": 40
+                        },
+                        "type": "button"
+                      }
+                    ],
+                    "id": "page_header.0",
+                    "style": {
+                      "align": "center",
+                      "background": "{base.color.scrim_45}",
+                      "gap": 8,
+                      "padding": [
+                        22,
+                        8,
+                        24,
+                        14
+                      ]
+                    },
+                    "type": "row"
+                  },
+                  {
+                    "children": [
+                      {
+                        "id": "page_title.0",
+                        "props": {
+                          "text": "Up to 50% off",
+                          "variant": "title"
+                        },
+                        "style": {
+                          "font_size": 24,
+                          "font_weight": "{font.weight.bold}",
+                          "foreground": "{component.message.on_media}",
+                          "line_height": "{font.line_height.heading}"
+                        },
+                        "type": "text"
+                      }
+                    ],
+                    "id": "page_words.0",
+                    "style": {
+                      "background": "{component.message.scrim}",
+                      "foreground": "{component.message.on_media}",
+                      "gap": 8,
+                      "padding": [
+                        48,
+                        16,
+                        28,
+                        16
+                      ]
+                    },
+                    "type": "column"
+                  }
+                ],
+                "id": "page_over.0",
+                "style": {
+                  "gap": 0,
+                  "justify": "between"
+                },
+                "type": "column"
+              }
+            ],
+            "id": "page.0",
+            "style": {
+              "background": "{base.color.black}"
+            },
+            "type": "stack"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "id": "page_image.1",
+                    "props": {
+                      "expandable": false,
+                      "fit": "crop",
+                      "url": "https://example.com/s2.png"
+                    },
+                    "style": {
+                      "aspect_ratio": 0.5625,
+                      "max_width": "fill",
+                      "radius": 0,
+                      "width": "fill"
+                    },
+                    "type": "image"
+                  }
+                ],
+                "id": "page_media.1",
+                "style": {
+                  "gap": 0
+                },
+                "type": "column"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "id": "ring_image.1",
+                        "props": {
+                          "expandable": false,
+                          "fit": "crop",
+                          "url": "https://example.com/s1.png"
+                        },
+                        "style": {
+                          "border_color": "{component.message.on_media}",
+                          "border_width": 1,
+                          "height": 32,
+                          "radius": "{radius.pill}",
+                          "width": 32
+                        },
+                        "type": "image"
+                      },
+                      {
+                        "id": "ring_label.1",
+                        "props": {
+                          "text": "Sale",
+                          "variant": "caption"
+                        },
+                        "style": {
+                          "font_size": 14,
+                          "font_weight": "{font.weight.bold}",
+                          "foreground": "{component.message.on_media}",
+                          "max_lines": 1,
+                          "width": "fill"
+                        },
+                        "type": "text"
+                      },
+                      {
+                        "action": {
+                          "kind": "dismiss"
+                        },
+                        "id": "dismiss.1",
+                        "props": {
+                          "icon": "close",
+                          "icon_only": true,
+                          "label": "إغلاق",
+                          "size": "small",
+                          "variant": "ghost"
+                        },
+                        "style": {
+                          "foreground": "{component.message.on_media}",
+                          "height": 40,
+                          "width": 40
+                        },
+                        "type": "button"
+                      }
+                    ],
+                    "id": "page_header.1",
+                    "style": {
+                      "align": "center",
+                      "background": "{base.color.scrim_45}",
+                      "gap": 8,
+                      "padding": [
+                        22,
+                        8,
+                        24,
+                        14
+                      ]
+                    },
+                    "type": "row"
+                  },
+                  {
+                    "children": [
+                      {
+                        "id": "page_title.1",
+                        "props": {
+                          "text": "Free delivery",
+                          "variant": "title"
+                        },
+                        "style": {
+                          "font_size": 24,
+                          "font_weight": "{font.weight.bold}",
+                          "foreground": "{component.message.on_media}",
+                          "line_height": "{font.line_height.heading}"
+                        },
+                        "type": "text"
+                      },
+                      {
+                        "action": {
+                          "kind": "link",
+                          "url": "https://example.com/s"
+                        },
+                        "id": "page_cta.1",
+                        "props": {
+                          "label": "Shop",
+                          "variant": "primary"
+                        },
+                        "states": {
+                          "hover": {
+                            "background": "{component.button.primary.hover_background}"
+                          }
+                        },
+                        "style": {
+                          "align": "start",
+                          "background": "{component.button.primary.background}",
+                          "border_color": "{component.button.primary.border}",
+                          "foreground": "{component.button.primary.foreground}"
+                        },
+                        "type": "button"
+                      }
+                    ],
+                    "id": "page_words.1",
+                    "style": {
+                      "background": "{component.message.scrim}",
+                      "foreground": "{component.message.on_media}",
+                      "gap": 8,
+                      "padding": [
+                        48,
+                        16,
+                        28,
+                        16
+                      ]
+                    },
+                    "type": "column"
+                  }
+                ],
+                "id": "page_over.1",
+                "style": {
+                  "gap": 0,
+                  "justify": "between"
+                },
+                "type": "column"
+              }
+            ],
+            "id": "page.1",
+            "style": {
+              "background": "{base.color.black}"
+            },
+            "type": "stack"
+          }
+        ],
+        "id": "pager",
+        "props": {
+          "auto_advance_ms": 5000,
+          "loop": false,
+          "show_progress": true,
+          "swipe": false,
+          "taps": "story"
+        },
+        "type": "pager"
+      }
+    ],
+    "id": "stories",
+    "type": "stack"
+  }
+}

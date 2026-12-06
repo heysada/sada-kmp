@@ -1,0 +1,241 @@
+{
+  "data": {
+    "actionable": false,
+    "args_hash": "ff00",
+    "items": [
+      {
+        "kind": "title",
+        "text": "2 changes: confirm them together"
+      },
+      {
+        "group": {
+          "items": [
+            {
+              "kind": "pairs",
+              "pairs": [
+                {
+                  "label": "When",
+                  "value": "Sunday 09:00"
+                }
+              ]
+            }
+          ],
+          "title": "Schedule a post"
+        },
+        "kind": "group"
+      },
+      {
+        "group": {
+          "items": [
+            {
+              "kind": "text",
+              "text": "Spring offer"
+            },
+            {
+              "image": {
+                "alt": "Offer",
+                "url": "https://example.com/x.png"
+              },
+              "kind": "image"
+            }
+          ],
+          "title": "Pause a campaign"
+        },
+        "kind": "group"
+      }
+    ],
+    "outcome": "refused"
+  },
+  "lang": "en",
+  "slot": "rafiq.preview",
+  "view": {
+    "children": [
+      {
+        "children": [],
+        "id": "accent",
+        "style": {
+          "background": "{component.preview.accent}",
+          "radius": [
+            "{component.card.radius}",
+            0,
+            0,
+            "{component.card.radius}"
+          ],
+          "width": "{component.preview.accent_width}"
+        },
+        "type": "column"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "id": "title.0",
+                    "props": {
+                      "text": "2 changes: confirm them together",
+                      "variant": "title"
+                    },
+                    "type": "text"
+                  }
+                ],
+                "id": "piece.0",
+                "style": {
+                  "gap": 0
+                },
+                "type": "column"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "id": "group_head.1",
+                        "props": {
+                          "text": "Schedule a post",
+                          "variant": "subtitle"
+                        },
+                        "type": "text"
+                      },
+                      {
+                        "children": [
+                          {
+                            "id": "group_pairs.1.0",
+                            "props": {
+                              "items": [
+                                {
+                                  "label": "When",
+                                  "value": "Sunday 09:00"
+                                }
+                              ]
+                            },
+                            "type": "kv"
+                          }
+                        ],
+                        "id": "group_piece.1.0",
+                        "style": {
+                          "gap": 0
+                        },
+                        "type": "column"
+                      }
+                    ],
+                    "id": "group.1",
+                    "style": {
+                      "gap": 4
+                    },
+                    "type": "column"
+                  }
+                ],
+                "id": "piece.1",
+                "style": {
+                  "gap": 0
+                },
+                "type": "column"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "id": "group_head.2",
+                        "props": {
+                          "text": "Pause a campaign",
+                          "variant": "subtitle"
+                        },
+                        "type": "text"
+                      },
+                      {
+                        "children": [
+                          {
+                            "id": "group_text.2.0",
+                            "props": {
+                              "text": "Spring offer",
+                              "variant": "body"
+                            },
+                            "type": "text"
+                          }
+                        ],
+                        "id": "group_piece.2.0",
+                        "style": {
+                          "gap": 0
+                        },
+                        "type": "column"
+                      },
+                      {
+                        "children": [
+                          {
+                            "id": "group_image.2.1",
+                            "props": {
+                              "alt": "Offer",
+                              "url": "https://example.com/x.png"
+                            },
+                            "type": "image"
+                          }
+                        ],
+                        "id": "group_piece.2.1",
+                        "style": {
+                          "gap": 0
+                        },
+                        "type": "column"
+                      }
+                    ],
+                    "id": "group.2",
+                    "style": {
+                      "gap": 4
+                    },
+                    "type": "column"
+                  }
+                ],
+                "id": "piece.2",
+                "style": {
+                  "gap": 0
+                },
+                "type": "column"
+              },
+              {
+                "id": "outcome_refused",
+                "props": {
+                  "label": "Refused: nothing changed"
+                },
+                "type": "chip"
+              }
+            ],
+            "id": "body",
+            "style": {
+              "gap": 12
+            },
+            "type": "column"
+          }
+        ],
+        "id": "frame",
+        "style": {
+          "border_width": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "gap": 12,
+          "radius": [
+            0,
+            "{component.card.radius}",
+            "{component.card.radius}",
+            0
+          ],
+          "width": "fill"
+        },
+        "type": "card"
+      }
+    ],
+    "id": "preview",
+    "props": {
+      "wrap": false
+    },
+    "style": {
+      "align": "stretch",
+      "gap": 0
+    },
+    "type": "row"
+  }
+}

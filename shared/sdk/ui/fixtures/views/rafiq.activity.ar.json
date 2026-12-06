@@ -1,0 +1,172 @@
+{
+  "data": {
+    "head": "Worked for 12s · 2 steps",
+    "lines": [
+      {
+        "plan": [
+          {
+            "status": "done",
+            "title": "Find the post"
+          },
+          {
+            "status": "running",
+            "title": "Change its time"
+          }
+        ]
+      },
+      {
+        "say": "Looking for the post first."
+      },
+      {
+        "step": {
+          "status": "done",
+          "title": "Reading the posts"
+        }
+      },
+      {
+        "step": {
+          "status": "failed",
+          "title": "Changing the post"
+        }
+      }
+    ],
+    "open": true
+  },
+  "lang": "ar",
+  "slot": "rafiq.activity",
+  "view": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "id": "plan_done.0.0",
+                    "props": {
+                      "glyph": "circle",
+                      "status": "done",
+                      "title": "Find the post"
+                    },
+                    "style": {
+                      "font_size": "{font.size.activity}",
+                      "text_decoration": "line_through"
+                    },
+                    "type": "step"
+                  }
+                ],
+                "id": "plan_step.0.0",
+                "style": {
+                  "gap": 0
+                },
+                "type": "column"
+              },
+              {
+                "children": [
+                  {
+                    "id": "plan_open.0.1",
+                    "props": {
+                      "glyph": "circle",
+                      "status": "running",
+                      "title": "Change its time"
+                    },
+                    "style": {
+                      "font_size": "{font.size.activity}",
+                      "foreground": "{color.muted}"
+                    },
+                    "type": "step"
+                  }
+                ],
+                "id": "plan_step.0.1",
+                "style": {
+                  "gap": 0
+                },
+                "type": "column"
+              }
+            ],
+            "id": "plan.0",
+            "style": {
+              "gap": 0
+            },
+            "type": "column"
+          }
+        ],
+        "id": "line.0",
+        "style": {
+          "gap": 0
+        },
+        "type": "column"
+      },
+      {
+        "children": [
+          {
+            "id": "say.1",
+            "props": {
+              "markdown": "Looking for the post first."
+            },
+            "style": {
+              "font_size": "{font.size.activity}",
+              "foreground": "{color.muted}",
+              "max_lines": 4
+            },
+            "type": "markdown"
+          }
+        ],
+        "id": "line.1",
+        "style": {
+          "gap": 0
+        },
+        "type": "column"
+      },
+      {
+        "children": [
+          {
+            "id": "step.2",
+            "props": {
+              "status": "done",
+              "title": "Reading the posts"
+            },
+            "style": {
+              "font_size": "{font.size.activity}",
+              "max_lines": 2
+            },
+            "type": "step"
+          }
+        ],
+        "id": "line.2",
+        "style": {
+          "gap": 0
+        },
+        "type": "column"
+      },
+      {
+        "children": [
+          {
+            "id": "step.3",
+            "props": {
+              "status": "failed",
+              "title": "Changing the post"
+            },
+            "style": {
+              "font_size": "{font.size.activity}",
+              "max_lines": 2
+            },
+            "type": "step"
+          }
+        ],
+        "id": "line.3",
+        "style": {
+          "gap": 0
+        },
+        "type": "column"
+      }
+    ],
+    "id": "activity",
+    "props": {
+      "open": true,
+      "summary": "Worked for 12s · 2 steps"
+    },
+    "type": "disclosure"
+  }
+}

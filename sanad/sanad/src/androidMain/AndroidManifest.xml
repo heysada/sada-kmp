@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Android 14+: the prompt after the user takes a screenshot (invocations.screenshot). A normal
+         permission, granted at install; the system's screenshot is never read. A host that never
+         switches the prompt on may drop it with tools:node="remove". -->
+    <uses-permission android:name="android.permission.DETECT_SCREEN_CAPTURE" />
+    <application>
+        <!-- configChanges: a rotation or a language switch keeps the draft and the screenshot. -->
+        <activity
+            android:name="com.heysada.sanad.SupportActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|density|uiMode|locale|layoutDirection|fontScale"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Material.Light.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+    </application>
+</manifest>

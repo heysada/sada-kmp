@@ -1,0 +1,51 @@
+{
+    "roles": {
+        "primary": "color.primary",
+        "on_primary": "color.on_primary",
+        "background": "color.background",
+        "surface": "color.surface",
+        "surface_alt": "color.surface_alt",
+        "tint": "color.tint",
+        "text": "color.text",
+        "muted": "color.muted",
+        "border": "color.border",
+        "danger": "color.danger",
+        "radius": "radius.base",
+        "font": "font.family.body",
+        "font_size": "font.size.base"
+    },
+    "material": {
+        "primary": "primary",
+        "surfaceTint": "primary",
+        "onPrimary": "on_primary",
+        "background": "background",
+        "surface": "background",
+        "onBackground": "text",
+        "onSurface": "text",
+        "onSurfaceVariant": "muted",
+        "surfaceVariant": "surface",
+        "surfaceContainer": "surface",
+        "surfaceContainerHigh": "surface",
+        "surfaceContainerHighest": "surface_alt",
+        "secondaryContainer": "tint",
+        "onSecondaryContainer": "text",
+        "outline": "border",
+        "outlineVariant": "border",
+        "error": "danger"
+    },
+    "css": {
+        "--primary": "primary",
+        "--on-primary": "on_primary",
+        "--background": "background",
+        "--surface": "surface",
+        "--surface-alt": "surface_alt",
+        "--tint": "tint",
+        "--text": "text",
+        "--muted": "muted",
+        "--border": "border",
+        "--danger": "danger",
+        "--radius": "radius",
+        "--font": "font",
+        "--font-size": "font_size"
+    }
+}

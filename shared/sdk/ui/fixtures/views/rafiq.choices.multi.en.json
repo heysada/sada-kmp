@@ -1,0 +1,99 @@
+{
+  "data": {
+    "explicit": true,
+    "kind": "multi_select",
+    "multi": true,
+    "options": [
+      {
+        "image": "https://example.com/m.png",
+        "label": "Morning",
+        "value": "a"
+      },
+      {
+        "label": "Evening",
+        "value": "b"
+      }
+    ]
+  },
+  "lang": "en",
+  "slot": "rafiq.choices",
+  "view": {
+    "children": [
+      {
+        "children": [
+          {
+            "action": {
+              "kind": "answer",
+              "value": "a"
+            },
+            "id": "option.0",
+            "props": {
+              "image": "https://example.com/m.png",
+              "label": "Morning"
+            },
+            "type": "option_card"
+          },
+          {
+            "action": {
+              "kind": "answer",
+              "value": "b"
+            },
+            "id": "option.1",
+            "props": {
+              "label": "Evening"
+            },
+            "type": "option_card"
+          }
+        ],
+        "field": {
+          "kind": "multi_select",
+          "name": "choice"
+        },
+        "id": "group",
+        "props": {
+          "multi": true
+        },
+        "type": "choice_group"
+      },
+      {
+        "children": [
+          {
+            "action": {
+              "form": "group",
+              "kind": "submit"
+            },
+            "id": "choose",
+            "props": {
+              "label": "Choose",
+              "variant": "primary"
+            },
+            "states": {
+              "hover": {
+                "background": "{component.button.primary.hover_background}"
+              }
+            },
+            "style": {
+              "background": "{component.button.primary.background}",
+              "border_color": "{component.button.primary.border}",
+              "foreground": "{component.button.primary.foreground}"
+            },
+            "type": "button"
+          }
+        ],
+        "id": "actions",
+        "props": {
+          "wrap": true
+        },
+        "style": {
+          "gap": 8
+        },
+        "type": "row"
+      }
+    ],
+    "id": "choices",
+    "style": {
+      "gap": 12
+    },
+    "type": "column"
+  }
+}

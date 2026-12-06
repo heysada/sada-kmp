@@ -1,0 +1,187 @@
+{
+  "data": {
+    "autoplay_ms": 4000,
+    "body": "Order before Thursday.",
+    "dir": "ltr",
+    "message_id": "m-1",
+    "pages": [
+      {
+        "image_url": "https://example.com/c1.png",
+        "title": "Phones"
+      },
+      {
+        "image_url": "https://example.com/c2.png",
+        "title": "Laptops"
+      }
+    ],
+    "test": false,
+    "title": "New this week"
+  },
+  "lang": "en",
+  "slot": "nida.carousel",
+  "view": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "id": "page_image.0",
+                "props": {
+                  "expandable": false,
+                  "fit": "crop",
+                  "url": "https://example.com/c1.png"
+                },
+                "style": {
+                  "aspect_ratio": 2,
+                  "max_height": 420,
+                  "max_width": "fill",
+                  "radius": 0,
+                  "width": "fill"
+                },
+                "type": "image"
+              }
+            ],
+            "id": "page_media.0",
+            "style": {
+              "gap": 0
+            },
+            "type": "column"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "id": "page_title.0",
+                    "props": {
+                      "text": "Phones",
+                      "variant": "title"
+                    },
+                    "style": {
+                      "font_size": 17,
+                      "font_weight": "{font.weight.bold}",
+                      "foreground": "{component.message.on_media}",
+                      "line_height": "{font.line_height.heading}"
+                    },
+                    "type": "text"
+                  }
+                ],
+                "id": "page_words.0",
+                "style": {
+                  "background": "{component.message.scrim}",
+                  "foreground": "{component.message.on_media}",
+                  "gap": 4,
+                  "padding": [
+                    10,
+                    14,
+                    18,
+                    14
+                  ]
+                },
+                "type": "column"
+              }
+            ],
+            "id": "page_over.0",
+            "style": {
+              "gap": 0,
+              "justify": "end"
+            },
+            "type": "column"
+          }
+        ],
+        "id": "page.0",
+        "style": {
+          "background": "{color.surface_alt}"
+        },
+        "type": "stack"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "id": "page_image.1",
+                "props": {
+                  "expandable": false,
+                  "fit": "crop",
+                  "url": "https://example.com/c2.png"
+                },
+                "style": {
+                  "aspect_ratio": 2,
+                  "max_height": 420,
+                  "max_width": "fill",
+                  "radius": 0,
+                  "width": "fill"
+                },
+                "type": "image"
+              }
+            ],
+            "id": "page_media.1",
+            "style": {
+              "gap": 0
+            },
+            "type": "column"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "id": "page_title.1",
+                    "props": {
+                      "text": "Laptops",
+                      "variant": "title"
+                    },
+                    "style": {
+                      "font_size": 17,
+                      "font_weight": "{font.weight.bold}",
+                      "foreground": "{component.message.on_media}",
+                      "line_height": "{font.line_height.heading}"
+                    },
+                    "type": "text"
+                  }
+                ],
+                "id": "page_words.1",
+                "style": {
+                  "background": "{component.message.scrim}",
+                  "foreground": "{component.message.on_media}",
+                  "gap": 4,
+                  "padding": [
+                    10,
+                    14,
+                    18,
+                    14
+                  ]
+                },
+                "type": "column"
+              }
+            ],
+            "id": "page_over.1",
+            "style": {
+              "gap": 0,
+              "justify": "end"
+            },
+            "type": "column"
+          }
+        ],
+        "id": "page.1",
+        "style": {
+          "background": "{color.surface_alt}"
+        },
+        "type": "stack"
+      }
+    ],
+    "id": "pager",
+    "props": {
+      "auto_advance_ms": 4000,
+      "loop": true,
+      "progress_style": "dots",
+      "show_progress": true
+    },
+    "style": {
+      "radius": "{component.message.radius}"
+    },
+    "type": "pager"
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "data": {
+    "fields": [
+      {
+        "component": "text_field",
+        "kind": "text",
+        "label": "Name",
+        "name": "name",
+        "required": true,
+        "rules": [
+          {
+            "kind": "max_length",
+            "message": {
+              "$args": {
+                "n": 120
+              },
+              "$key": "chat.form.max_length"
+            },
+            "value": 120
+          }
+        ]
+      },
+      {
+        "component": "number_field",
+        "kind": "integer",
+        "label": "Budget",
+        "name": "budget",
+        "required": false,
+        "rules": [
+          {
+            "kind": "min",
+            "message": {
+              "$args": {
+                "n": 0
+              },
+              "$key": "chat.form.min"
+            },
+            "value": 0
+          }
+        ]
+      },
+      {
+        "component": "date_field",
+        "kind": "date",
+        "label": "Starts",
+        "name": "start",
+        "required": true
+      },
+      {
+        "component": "radio_group",
+        "kind": "select",
+        "label": "Audience",
+        "name": "audience",
+        "options": [
+          {
+            "label": "Everyone",
+            "value": "all"
+          },
+          {
+            "label": "New customers",
+            "value": "new"
+          },
+          {
+            "label": "Other…",
+            "value": "_other"
+          }
+        ],
+        "other": true,
+        "required": true
+      },
+      {
+        "component": "radio_group",
+        "default": true,
+        "kind": "boolean",
+        "label": "Public",
+        "name": "public",
+        "required": false
+      }
+    ],
+    "title": "A new campaign"
+  },
+  "lang": "en",
+  "slot": "rafiq.form",
+  "view": {
+    "children": [
+      {
+        "id": "title",
+        "props": {
+          "text": "A new campaign",
+          "variant": "subtitle"
+        },
+        "type": "text"
+      },
+      {
+        "children": [
+          {
+            "field": {
+              "kind": "text",
+              "name": "name",
+              "required": true,
+              "rules": [
+                {
+                  "kind": "max_length",
+                  "message": "At most 120 characters.",
+                  "value": 120
+                }
+              ]
+            },
+            "id": "field.0",
+            "props": {
+              "label": "Name"
+            },
+            "type": "text_field"
+          },
+          {
+            "field": {
+              "kind": "integer",
+              "name": "budget",
+              "required": false,
+              "rules": [
+                {
+                  "kind": "min",
+                  "message": "At least 0.",
+                  "value": 0
+                }
+              ]
+            },
+            "id": "field.1",
+            "props": {
+              "label": "Budget"
+            },
+            "type": "number_field"
+          },
+          {
+            "field": {
+              "kind": "date",
+              "name": "start",
+              "required": true
+            },
+            "id": "field.2",
+            "props": {
+              "label": "Starts"
+            },
+            "type": "date_field"
+          },
+          {
+            "field": {
+              "kind": "select",
+              "name": "audience",
+              "options": [
+                {
+                  "label": "Everyone",
+                  "value": "all"
+                },
+                {
+                  "label": "New customers",
+                  "value": "new"
+                },
+                {
+                  "label": "Other…",
+                  "value": "_other"
+                }
+              ],
+              "other": true,
+              "required": true
+            },
+            "id": "field.3",
+            "props": {
+              "label": "Audience"
+            },
+            "type": "radio_group"
+          },
+          {
+            "field": {
+              "default": true,
+              "kind": "boolean",
+              "name": "public",
+              "required": false
+            },
+            "id": "field.4",
+            "props": {
+              "label": "Public"
+            },
+            "type": "radio_group"
+          },
+          {
+            "children": [
+              {
+                "action": {
+                  "form": "steps",
+                  "kind": "back"
+                },
+                "id": "back",
+                "props": {
+                  "label": "Back",
+                  "variant": "secondary"
+                },
+                "type": "button"
+              },
+              {
+                "id": "grow",
+                "props": {
+                  "grow": true
+                },
+                "type": "spacer"
+              },
+              {
+                "action": {
+                  "form": "steps",
+                  "kind": "skip"
+                },
+                "id": "skip",
+                "props": {
+                  "label": "Skip",
+                  "variant": "secondary"
+                },
+                "type": "button"
+              },
+              {
+                "action": {
+                  "form": "steps",
+                  "kind": "next"
+                },
+                "id": "next",
+                "props": {
+                  "label": "Next",
+                  "variant": "primary"
+                },
+                "states": {
+                  "hover": {
+                    "background": "{component.button.primary.hover_background}"
+                  }
+                },
+                "style": {
+                  "background": "{component.button.primary.background}",
+                  "border_color": "{component.button.primary.border}",
+                  "foreground": "{component.button.primary.foreground}"
+                },
+                "type": "button"
+              },
+              {
+                "action": {
+                  "form": "steps",
+                  "kind": "submit"
+                },
+                "id": "submit",
+                "props": {
+                  "label": "Send",
+                  "variant": "primary"
+                },
+                "states": {
+                  "hover": {
+                    "background": "{component.button.primary.hover_background}"
+                  }
+                },
+                "style": {
+                  "background": "{component.button.primary.background}",
+                  "border_color": "{component.button.primary.border}",
+                  "foreground": "{component.button.primary.foreground}"
+                },
+                "type": "button"
+              }
+            ],
+            "id": "nav",
+            "props": {
+              "wrap": true
+            },
+            "style": {
+              "align": "center",
+              "gap": 8
+            },
+            "type": "row"
+          }
+        ],
+        "id": "steps",
+        "props": {
+          "mode": "steps",
+          "review": true
+        },
+        "type": "stepper"
+      }
+    ],
+    "id": "form",
+    "style": {
+      "gap": 12
+    },
+    "type": "card"
+  }
+}

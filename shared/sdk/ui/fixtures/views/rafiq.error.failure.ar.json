@@ -1,0 +1,58 @@
+{
+  "data": {
+    "failure": {
+      "code": "upstream_timeout",
+      "hint": "Try again in a minute.",
+      "message": "The service didn't answer."
+    }
+  },
+  "lang": "ar",
+  "slot": "rafiq.error",
+  "view": {
+    "children": [
+      {
+        "children": [
+          {
+            "id": "message",
+            "props": {
+              "text": "The service didn't answer.",
+              "variant": "body"
+            },
+            "style": {
+              "font_weight": "{font.weight.semibold}",
+              "foreground": "{component.error.foreground}"
+            },
+            "type": "text"
+          },
+          {
+            "id": "hint",
+            "props": {
+              "text": "Try again in a minute.",
+              "variant": "body"
+            },
+            "type": "text"
+          }
+        ],
+        "id": "failure",
+        "style": {
+          "background": "{component.error.background}",
+          "border_color": "{component.error.border}",
+          "gap": 2,
+          "padding": [
+            "{component.error.padding_y}",
+            "{component.error.padding_x}",
+            "{component.error.padding_y}",
+            "{component.error.padding_x}"
+          ],
+          "radius": "{radius.control}"
+        },
+        "type": "card"
+      }
+    ],
+    "id": "error",
+    "style": {
+      "gap": 0
+    },
+    "type": "column"
+  }
+}

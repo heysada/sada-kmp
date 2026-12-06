@@ -1,0 +1,94 @@
+{
+  "data": {
+    "align": "start",
+    "edited": true,
+    "look": "outlined",
+    "name": "Lina",
+    "text": "I'll check the numbers.",
+    "to_team": true
+  },
+  "lang": "ar",
+  "slot": "rafiq.message.user",
+  "view": {
+    "children": [
+      {
+        "children": [
+          {
+            "id": "who",
+            "props": {
+              "text": "Lina",
+              "variant": "body"
+            },
+            "style": {
+              "font_size": "{font.size.meta}",
+              "font_weight": "{font.weight.semibold}"
+            },
+            "type": "text"
+          },
+          {
+            "id": "to_team",
+            "props": {
+              "label": "إلى الفريق"
+            },
+            "type": "badge"
+          },
+          {
+            "id": "edited",
+            "props": {
+              "text": "معدّلة",
+              "variant": "caption"
+            },
+            "style": {
+              "font_size": "{font.size.meta}"
+            },
+            "type": "text"
+          }
+        ],
+        "id": "meta",
+        "props": {
+          "wrap": true
+        },
+        "style": {
+          "align": "end",
+          "gap": 6
+        },
+        "type": "row"
+      },
+      {
+        "children": [
+          {
+            "id": "said_outlined",
+            "props": {
+              "text": "I'll check the numbers.",
+              "variant": "body"
+            },
+            "type": "text"
+          }
+        ],
+        "id": "bubble_outlined",
+        "style": {
+          "background": "{component.bubble.teammate.background}",
+          "border_color": "{component.bubble.teammate.border}",
+          "border_width": 1,
+          "gap": 10,
+          "max_width": "85%",
+          "padding": [
+            "{component.bubble.user.padding_y}",
+            "{component.bubble.user.padding_x}",
+            "{component.bubble.user.padding_y}",
+            "{component.bubble.user.padding_x}"
+          ],
+          "radius": "{component.bubble.user.radius}",
+          "width": "wrap"
+        },
+        "type": "column"
+      }
+    ],
+    "id": "message",
+    "style": {
+      "align": "start",
+      "gap": 6
+    },
+    "type": "column"
+  }
+}

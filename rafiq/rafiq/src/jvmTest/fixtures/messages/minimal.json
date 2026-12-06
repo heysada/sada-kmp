@@ -1,0 +1,17 @@
+{
+  "id": "4e5ea4c0-4067-11e9-8bad-9b1deb4d3b7d",
+  "chat_id": "6fa459ea-ee8a-3ca4-894e-db77e160355e",
+  "author": {
+    "type": "system"
+  },
+  "audience": "team",
+  "mentions": [],
+  "parts": [
+    {
+      "id": "x",
+      "type": "text",
+      "markdown": ""
+    }
+  ],
+  "created_at": "2026-10-12T09:30:00Z"
+}

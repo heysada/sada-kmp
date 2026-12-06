@@ -1,0 +1,88 @@
+{
+  "data": {
+    "body": "Order before Thursday.",
+    "cta_label": "Open",
+    "cta_url": "https://example.com/gift",
+    "dir": "ltr",
+    "dismissible": true,
+    "image_url": "https://example.com/gift.png",
+    "message_id": "m-1",
+    "test": false,
+    "title": "New this week"
+  },
+  "lang": "en",
+  "slot": "nida.floating",
+  "view": {
+    "children": [
+      {
+        "id": "image",
+        "props": {
+          "expandable": false,
+          "fit": "crop",
+          "height": 64,
+          "url": "https://example.com/gift.png",
+          "width": 64
+        },
+        "style": {
+          "radius": "{radius.round}"
+        },
+        "type": "image"
+      },
+      {
+        "id": "title",
+        "props": {
+          "text": "New this week",
+          "variant": "caption"
+        },
+        "style": {
+          "font_weight": "{font.weight.semibold}",
+          "max_lines": 2,
+          "text_align": "center"
+        },
+        "type": "text"
+      },
+      {
+        "action": {
+          "kind": "dismiss"
+        },
+        "id": "dismiss",
+        "props": {
+          "icon": "close",
+          "label": "Close",
+          "size": "small",
+          "variant": "ghost"
+        },
+        "type": "button"
+      },
+      {
+        "action": {
+          "kind": "link",
+          "url": "https://example.com/gift"
+        },
+        "id": "cta",
+        "props": {
+          "label": "Open",
+          "variant": "primary"
+        },
+        "states": {
+          "hover": {
+            "background": "{component.button.primary.hover_background}"
+          }
+        },
+        "style": {
+          "background": "{component.button.primary.background}",
+          "border_color": "{component.button.primary.border}",
+          "foreground": "{component.button.primary.foreground}"
+        },
+        "type": "button"
+      }
+    ],
+    "id": "floating",
+    "style": {
+      "align": "center",
+      "gap": 6,
+      "padding": 6
+    },
+    "type": "column"
+  }
+}
